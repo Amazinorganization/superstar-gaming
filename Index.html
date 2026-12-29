@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SUPERSTAR GAMING × TGL ESPORTS | Official 3D Esports Universe</title>
+  <meta name="description" content="Official esports universe of SUPERSTAR GAMING (Surya Singh Maurya) and TGL ESPORTS. Play to win. Built to dominate." />
+  <meta name="theme-color" content="#050507" />
+  <meta property="og:title" content="SUPERSTAR GAMING × TGL ESPORTS" />
+  <meta property="og:description" content="Play to win. Built to dominate. Official hub for Superstar Gaming and TGL Esports." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js & GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <style>
+    /* ==================== DESIGN TOKENS ==================== */
+    :root {
+      --bg: #070709;
+      --panel: rgba(16, 17, 24, 0.78);
+      --panel-crimson: rgba(24, 10, 14, 0.82);
+      --gold: #D4AF37;
+      --gold-light: #F3D37A;
+      --gold-dark: #9B7B1F;
+      --crimson: #DC2626;
+      --crimson-deep: #991B1B;
+      --eblue: #38BDF8;
+      --eblue-deep: #2563EB;
+      --text: #F4F4F5;
+      --muted: #A1A1AA;
+      --border: rgba(212, 175, 55, 0.24);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --font-display: 'Orbitron', 'Segoe UI', sans-serif;
+      --font-ui: 'Rajdhani', 'Segoe UI', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--bg); }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* ==================== 3D CANVAS & BACKDROP ==================== */
+    .fallback-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(212, 175, 55, 0.14), transparent 42%),
+        radial-gradient(circle at 18% 72%, rgba(153, 27, 27, 0.18), transparent 46%),
+        radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.12), transparent 44%),
+        linear-gradient(180deg, #070709 0%, #0b0c12 50%, #070709 100%);
+    }
+    #arena-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .cinema-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 48%, rgba(5, 5, 7, 0.82) 100%);
+    }
+
+    /* ==================== SIMPLE & PREMIUM SPLASH SCREEN (10084.png) ==================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #preloader.hidden-loader { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-logo-wrap {
+      width: min(360px, 82vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      animation: splashFloat 2.8s ease-in-out infinite;
+    }
+    .splash-logo-wrap img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      filter: drop-shadow(0 0 28px rgba(220, 38, 38, 0.35));
+    }
+    @keyframes splashFloat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+    .splash-bar-wrap {
+      width: min(240px, 72vw);
+      height: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    #loader-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--gold-light), var(--gold));
+      transition: width 0.12s linear;
+    }
+    .splash-sub {
+      margin-top: 12px;
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ==================== UTILITY CLASSES ==================== */
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    .glass {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 20px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .glass-crimson {
+      background: var(--panel-crimson);
+      border: 1px solid rgba(220, 38, 38, 0.34);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 20px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    }
+    .text-gold {
+      background: linear-gradient(135deg, #F3D37A 0%, #D4AF37 48%, #A88224 72%, #F3D37A 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .font-display { font-family: var(--font-display); }
+    .font-ui { font-family: var(--font-ui); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 10px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      color: #070709;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.32);
+    }
+    .btn-crimson { background: linear-gradient(135deg, var(--crimson-deep), var(--crimson)); color: #fff; }
+    .btn-blue { background: rgba(37, 99, 235, 0.22); border: 1px solid rgba(56, 189, 248, 0.6); color: var(--eblue); }
+    .btn-outline { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(212, 175, 55, 0.5); color: var(--gold-light); }
+
+    /* ==================== NAVIGATION ==================== */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 12px 16px; }
+    nav.navbar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-radius: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.26), rgba(153, 27, 27, 0.45));
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-family: var(--font-display); font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #fff; }
+    .brand-sub { font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.2em; color: var(--gold-light); text-transform: uppercase; }
+    .nav-links {
+      display: flex; align-items: center; gap: 18px;
+      font-family: var(--font-ui); font-size: 14px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #d4d4d8;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      padding: 8px 14px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #070709 !important; font-family: var(--font-display);
+      font-size: 10px; font-weight: 800; letter-spacing: 0.14em;
+    }
+    .menu-btn {
+      display: none; background: transparent; border: 1px solid var(--border);
+      color: var(--gold-light); padding: 7px 9px; border-radius: 9px; cursor: pointer;
+    }
+    #mobile-drawer {
+      display: none; max-width: 1240px; margin: 8px auto 0; padding: 14px;
+      flex-direction: column; gap: 6px; border-radius: 16px;
+      font-family: var(--font-ui); font-size: 16px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    #mobile-drawer.open { display: flex; }
+    #mobile-drawer a { padding: 10px 12px; border-radius: 9px; }
+    #mobile-drawer a:hover { background: rgba(255,255,255,0.06); color: var(--gold-light); }
+
+    /* ==================== MAIN SECTIONS ==================== */
+    main { position: relative; z-index: 10; }
+    section { padding: 84px 0; }
+    .section-alt {
+      background: rgba(0, 0, 0, 0.34);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .section-header {
+      margin-bottom: 40px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+    }
+    .section-kicker {
+      font-family: var(--font-ui); font-size: 13px; font-weight: 700;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+    }
+    .section-title { font-family: var(--font-display); font-size: clamp(26px, 4vw, 40px); font-weight: 900; line-height: 1.1; color: #fff; }
+    .section-desc { font-size: 14px; color: var(--muted); max-width: 440px; }
+
+    /* ==================== HERO ==================== */
+    #hero { min-height: 100vh; display: flex; align-items: center; padding: 112px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px;
+      border-radius: 999px; font-family: var(--font-ui); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 18px;
+    }
+    .dot-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 10px var(--crimson); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.25); } }
+    .hero-h1 { font-family: var(--font-display); font-size: clamp(36px, 5.5vw, 62px); font-weight: 900; line-height: 1.04; margin-bottom: 10px; }
+    .hero-powered { font-family: var(--font-display); font-size: clamp(13px, 1.8vw, 18px); letter-spacing: 0.24em; color: #e4e4e7; text-transform: uppercase; margin-bottom: 18px; }
+    .hero-tagline { font-family: var(--font-ui); font-size: clamp(18px, 2.4vw, 24px); letter-spacing: 0.12em; text-transform: uppercase; color: #d4d4d8; border-left: 3px solid var(--gold); padding-left: 14px; margin-bottom: 16px; }
+    .hero-text { font-size: 15px; color: var(--muted); max-width: 540px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .hero-socials { display: flex; flex-wrap: wrap; gap: 18px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .hero-socials a:hover { color: var(--gold-light); }
+
+    /* Hero 3D Stage */
+    .stage-wrap { perspective: 1200px; display: flex; justify-content: center; }
+    #hero-stage { position: relative; width: 100%; max-width: 410px; padding: 14px; transition: transform 0.18s ease-out; animation: floatIdle 6s ease-in-out infinite; }
+    @keyframes floatIdle { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+    .stage-hud { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-display); font-size: 10px; letter-spacing: 0.2em; color: var(--gold-light); text-transform: uppercase; margin-bottom: 10px; }
+    .portrait-box { position: relative; aspect-ratio: 3 / 4; width: 100%; border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #17141f 0%, #0b0c12 58%, #070709 100%); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .portrait-rim {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background:
+        radial-gradient(circle at 18% 14%, rgba(220, 38, 38, 0.26), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(243, 211, 122, 0.26), transparent 44%),
+        linear-gradient(to top, rgba(7, 7, 9, 0.92) 0%, transparent 42%);
+    }
+    #hero-portrait-img { width: 100%; height: 100%; object-fit: cover; object-position: center; position: relative; z-index: 1; }
+    .nameplate { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 5; padding: 12px 14px; border-radius: 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+
+    /* ==================== GRIDS & CARDS ==================== */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    .card { padding: 24px; }
+
+    .timeline { border-left: 2px solid rgba(212, 175, 55, 0.3); padding-left: 18px; margin: 20px 0; display: flex; flex-direction: column; gap: 16px; }
+    .timeline-item { position: relative; }
+    .timeline-item::before { content: ''; position: absolute; left: -24px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+
+    .tabs-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 9px 15px; border-radius: 9px; border: 1px solid var(--border-soft);
+      background: rgba(255,255,255,0.04); color: #d4d4d8;
+      font-family: var(--font-ui); font-size: 13px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #070709; border-color: var(--gold); }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-family: var(--font-ui); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d4d4d8; margin-bottom: 6px; }
+    .form-input { width: 100%; padding: 12px 14px; border-radius: 11px; background: rgba(7, 7, 9, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); color: #fff; font-size: 14px; outline: none; }
+    .form-input:focus { border-color: var(--gold); }
+
+    .promo-card { overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .promo-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .promo-media { width: 100%; aspect-ratio: 16 / 9; background: #000; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .promo-media img, .promo-media iframe { width: 100%; height: 100%; object-fit: cover; border: 0; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-light);
+    }
+
+    #theater-modal { position: fixed; inset: 0; z-index: 9995; background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    #theater-modal.open { display: flex; }
+    .theater-box { width: 100%; max-width: 960px; padding: 20px; max-height: 92vh; overflow-y: auto; }
+    .mini-btn { padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: #fff; font-family: var(--font-display); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+    .mini-btn.danger { background: rgba(220, 38, 38, 0.2); border-color: rgba(220, 38, 38, 0.45); color: #fca5a5; }
+
+    #toast-box { position: fixed; right: 20px; bottom: 20px; z-index: 9998; padding: 14px 18px; max-width: 340px; transform: translateY(130%); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; }
+    #toast-box.show { transform: translateY(0); opacity: 1; }
+
+    footer { position: relative; z-index: 10; border-top: 1px solid var(--border); background: rgba(7, 7, 9, 0.94); padding: 36px 0; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-content { text-align: center; }
+      .hero-tagline { border-left: none; padding-left: 0; }
+      .hero-text { margin-left: auto; margin-right: auto; }
+      .hero-actions, .hero-socials { justify-content: center; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 60px 0; }
+      .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Safe Fallback Background + WebGL Arena Canvas -->
+  <div class="fallback-bg"></div>
+  <canvas id="arena-canvas"></canvas>
+  <div class="cinema-vignette"></div>
+
+  <!-- Simple & Premium Splash Screen (10084.png) -->
+  <div id="preloader" aria-label="Loading SUPERSTAR GAMING x TGL ESPORTS">
+    <div class="splash-logo-wrap">
+      <img src="10084.png" alt="SUPERSTAR GAMING" />
+    </div>
+    <div class="splash-bar-wrap">
+      <div id="loader-bar"></div>
+    </div>
+    <div class="splash-sub">Loading Arena...</div>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar glass">
+      <a href="#hero" class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 32 32" width="20" height="20">
+            <polygon points="16,2 20,11 30,12 22,19 24,29 16,23.5 8,29 10,19 2,12 12,11" fill="#F3D37A" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SUPERSTAR <span style="color:#DC2626;">×</span> TGL</div>
+          <div class="brand-sub">Gaming &amp; Esports</div>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#superstar">Superstar</a>
+        <a href="#tgl">TGL Esports</a>
+        <a href="#team">Team</a>
+        <a href="#games">Games</a>
+        <a href="#tournaments">Tournaments</a>
+        <a href="#media">Media</a>
+        <a href="#promo-studio" class="nav-cta">Updates &amp; Promos</a>
+      </div>
+
+      <button id="mobile-menu-btn" class="menu-btn" aria-label="Toggle Menu">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <div id="mobile-drawer" class="glass">
+      <a href="#superstar">Superstar Gaming</a>
+      <a href="#tgl">TGL Esports</a>
+      <a href="#team">3D Team Showcase</a>
+      <a href="#games">Games</a>
+      <a href="#tournaments">Tournament Center</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#media">Media Center</a>
+      <a href="#promo-studio" style="color:#38BDF8;">Official Updates &amp; Promos</a>
+      <a href="#join">Join The Team</a>
+      <a href="#contact">Contact &amp; Socials</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge glass">
+            <span class="dot-pulse"></span>
+            <span>SUPERSTAR GAMING × TGL ESPORTS</span>
+          </div>
+          <h1 class="hero-h1 text-gold">SUPERSTAR<br />GAMING</h1>
+          <div class="hero-powered">Powered by <span style="color:#DC2626;font-weight:800;">TGL ESPORTS</span></div>
+          <p class="hero-tagline">"PLAY TO WIN. BUILT TO DOMINATE."</p>
+          <p class="hero-text">
+            Welcome to the official digital arena of <strong style="color:#fff;">Surya Singh Maurya (Superstar)</strong> and <strong style="color:#fff;">TGL Esports</strong> — uniting elite gaming content, competitive ambition, and an international esports identity.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#superstar" class="btn btn-gold">Explore Our World</a>
+            <a href="#team" class="btn btn-outline">Meet The Team</a>
+            <a href="#promo-studio" class="btn btn-crimson">Updates &amp; Promos</a>
+          </div>
+
+          <div class="hero-socials">
+            <a data-link="youtube" href="#" target="_blank" rel="noopener noreferrer">● YouTube</a>
+            <a data-link="kick" href="#" target="_blank" rel="noopener noreferrer">● Kick Live</a>
+            <a data-link="instagramOfficial" href="#" target="_blank" rel="noopener noreferrer">● Instagram</a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Character Stage (Image controlled by SITE_CONFIG.heroPortrait) -->
+        <div class="stage-wrap">
+          <div id="hero-stage" class="glass">
+            <div class="stage-hud">
+              <span>Hero Unit // 01</span>
+              <span style="color:#a1a1aa;">Arena Stage</span>
+            </div>
+            <div class="portrait-box">
+              <div class="portrait-rim"></div>
+              <img id="hero-portrait-img" src="10084.png" alt="SUPERSTAR - Surya Singh Maurya" />
+              <div class="nameplate glass">
+                <div>
+                  <div class="font-display text-gold" style="font-size:18px;font-weight:900;letter-spacing:0.12em;">SUPERSTAR</div>
+                  <div class="font-ui" style="font-size:11px;font-weight:700;letter-spacing:0.16em;color:#d4d4d8;text-transform:uppercase;">Founder &amp; Gaming Creator</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION A: SUPERSTAR GAMING ==================== -->
+    <section id="superstar">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Section A // Creator Identity</div>
+            <h2 class="section-title">SUPERSTAR <span class="text-gold">GAMING</span></h2>
+          </div>
+          <p class="section-desc">Created by <strong style="color:#fff;">Surya Singh Maurya</strong> — high-energy gameplay, live streams, and authentic esports content.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass card">
+            <div class="badge" style="margin-bottom:12px;">About The Creator</div>
+            <h3 class="font-display" style="font-size:22px;margin-bottom:10px;">Surya Singh Maurya <span style="color:#F3D37A;font-size:15px;">("Superstar")</span></h3>
+            <p style="font-size:14px;color:#d4d4d8;margin-bottom:16px;">
+              Superstar Gaming is the personal creator brand of Surya Singh Maurya — founder of TGL Esports, mobile gamer, and live streamer.
+            </p>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="font-display" style="font-size:11px;color:#F3D37A;">[YEAR — EDITABLE]</div>
+                <div style="font-weight:600;font-size:14px;">Gaming Journey Started</div>
+              </div>
+              <div class="timeline-item">
+                <div class="font-display" style="font-size:11px;color:#DC2626;">[YEAR — EDITABLE]</div>
+                <div style="font-weight:600;font-size:14px;">Launched Superstar Gaming YouTube</div>
+              </div>
+              <div class="timeline-item">
+                <div class="font-display" style="font-size:11px;color:#38BDF8;">[YEAR — EDITABLE]</div>
+                <div style="font-weight:600;font-size:14px;">Founded TGL Esports</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="glass-crimson card" style="flex:1;">
+              <div class="badge" style="color:#fca5a5;border-color:rgba(220,38,38,0.5);background:rgba(220,38,38,0.16);margin-bottom:10px;">YouTube Hub</div>
+              <h4 class="font-display" style="font-size:20px;margin-bottom:8px;">@superstarrff</h4>
+              <p style="font-size:14px;color:#a1a1aa;margin-bottom:18px;">Official gameplay highlights, clutches, tournament action, and creator shorts.</p>
+              <a data-link="youtube" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-crimson" style="width:100%;">Visit YouTube Channel</a>
+            </div>
+            <div class="glass card" style="flex:1;border-color:rgba(56,189,248,0.35);">
+              <div class="badge" style="color:#38BDF8;border-color:rgba(56,189,248,0.45);background:rgba(37,99,235,0.16);margin-bottom:10px;">Kick Live Stream</div>
+              <h4 class="font-display" style="font-size:20px;margin-bottom:8px;">superstarff07</h4>
+              <p style="font-size:14px;color:#a1a1aa;margin-bottom:18px;">Live custom rooms, ranked grinds, scrims, and real-time community interaction.</p>
+              <a data-link="kick" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-blue" style="width:100%;">Watch Live On Kick</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION B: TGL ESPORTS ==================== -->
+    <section id="tgl" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" style="color:#DC2626;">Section B // Organization</div>
+            <h2 class="section-title">TGL <span class="text-gold">ESPORTS</span></h2>
+          </div>
+          <p class="section-desc">A competitive esports organization powered by discipline, strategy, and raw talent.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass card">
+            <div class="font-display text-gold" style="font-size:24px;font-weight:900;margin-bottom:8px;">01</div>
+            <h3 class="font-display" style="font-size:17px;margin-bottom:8px;">Team Identity</h3>
+            <p style="font-size:14px;color:#a1a1aa;">[Editable: Core philosophy, colors, and competitive values.]</p>
+          </div>
+          <div class="glass-crimson card">
+            <div class="font-display" style="font-size:24px;font-weight:900;color:#f87171;margin-bottom:8px;">02</div>
+            <h3 class="font-display" style="font-size:17px;margin-bottom:8px;">Competitive Vision</h3>
+            <p style="font-size:14px;color:#a1a1aa;">[Editable: Roadmap for official tournaments, scrims, and roster growth.]</p>
+          </div>
+          <div class="glass card" style="border-color:rgba(56,189,248,0.3);">
+            <div class="font-display" style="font-size:24px;font-weight:900;color:#38BDF8;margin-bottom:8px;">03</div>
+            <h3 class="font-display" style="font-size:17px;margin-bottom:8px;">Esports Activities</h3>
+            <p style="font-size:14px;color:#a1a1aa;">Daily scrims, custom rooms, VOD reviews, creator collaborations, and roster tryouts.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;">
+          <a data-link="instagramTGL" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Follow TGL Esports IG</a>
+          <a href="#join" class="btn btn-crimson">Apply For Tryouts</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION C: 3D TEAM SHOWCASE ==================== -->
+    <section id="team">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Section C // Official Roster</div>
+            <h2 class="section-title">3D TEAM <span class="text-gold">SHOWCASE</span></h2>
+          </div>
+        </div>
+        <div id="team-grid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION D: GAMES ==================== -->
+    <section id="games" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Section D // Battlegrounds</div>
+            <h2 class="section-title">ACTIVE <span class="text-gold">GAMES</span></h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="glass-crimson card">
+            <span class="badge" style="color:#fca5a5;border-color:rgba(220,38,38,0.5);">Primary</span>
+            <h3 class="font-display" style="font-size:22px;margin:14px 0 8px;">FREE FIRE <span style="color:#DC2626;">MAX</span></h3>
+            <p style="font-size:14px;color:#a1a1aa;">Battle royale, clash squad showdowns, custom rooms, and official TGL Esports scrims.</p>
+          </div>
+          <div class="glass card">
+            <span class="badge">Active</span>
+            <h3 class="font-display" style="font-size:22px;margin:14px 0 8px;">BGMI</h3>
+            <p style="font-size:14px;color:#a1a1aa;">Competitive mobile battlegrounds focusing on rotations, zone control, and team synergy.</p>
+          </div>
+          <div class="glass card" style="border-color:rgba(56,189,248,0.35);">
+            <span class="badge" style="color:#38BDF8;border-color:rgba(56,189,248,0.45);background:rgba(37,99,235,0.16);">Expansion</span>
+            <h3 class="font-display" style="font-size:22px;margin:14px 0 8px;">FUTURE <span style="color:#38BDF8;">TITLES</span></h3>
+            <p style="font-size:14px;color:#a1a1aa;">Reserved for upcoming mobile &amp; PC esports divisions as TGL Esports expands.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION E: TOURNAMENT CENTER ==================== -->
+    <section id="tournaments">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" style="color:#DC2626;">Section E // Competitive Hub</div>
+            <h2 class="section-title">TOURNAMENT <span class="text-gold">CENTER</span></h2>
+          </div>
+        </div>
+        <div id="tournament-tabs" class="tabs-row">
+          <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
+          <button class="tab-btn" data-tab="scrims">Scrims</button>
+          <button class="tab-btn" data-tab="schedules">Schedules</button>
+          <button class="tab-btn" data-tab="results">Results</button>
+        </div>
+        <div id="tournament-content" class="glass card" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION F: ACHIEVEMENTS ==================== -->
+    <section id="achievements" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Section F // Milestones</div>
+            <h2 class="section-title">ACHIEVEMENTS &amp; <span class="text-gold">STATS</span></h2>
+          </div>
+        </div>
+        <div id="achievements-grid" class="grid-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION G: MEDIA CENTER ==================== -->
+    <section id="media">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Section G // Content Vault</div>
+            <h2 class="section-title">MEDIA <span class="text-gold">CENTER</span></h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <a data-link="youtube" href="#" target="_blank" rel="noopener noreferrer" class="glass-crimson card">
+            <div class="badge" style="color:#fca5a5;border-color:rgba(220,38,38,0.5);margin-bottom:10px;">YouTube</div>
+            <h3 class="font-display" style="font-size:18px;margin-bottom:6px;">Gameplay Highlights</h3>
+            <p style="font-size:13px;color:#a1a1aa;">Official videos, clutches, and shorts on @superstarrff.</p>
+          </a>
+          <a data-link="kick" href="#" target="_blank" rel="noopener noreferrer" class="glass card" style="border-color:rgba(56,189,248,0.35);">
+            <div class="badge" style="color:#38BDF8;border-color:rgba(56,189,248,0.45);margin-bottom:10px;">Kick</div>
+            <h3 class="font-display" style="font-size:18px;margin-bottom:6px;">Live Streams</h3>
+            <p style="font-size:13px;color:#a1a1aa;">Watch superstarff07 live for ranked matches and custom rooms.</p>
+          </a>
+          <a data-link="instagramOfficial" href="#" target="_blank" rel="noopener noreferrer" class="glass card">
+            <div class="badge" style="margin-bottom:10px;">Instagram</div>
+            <h3 class="font-display" style="font-size:18px;margin-bottom:6px;">Reels &amp; Team Photos</h3>
+            <p style="font-size:13px;color:#a1a1aa;">Behind-the-scenes clips and official updates on @superstaarff.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OPTION A: OWNER-ONLY UPDATES & PROMO GALLERY ==================== -->
+    <section id="promo-studio" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" style="color:#38BDF8;">Official Feed // Owner Controlled</div>
+            <h2 class="section-title">UPDATES &amp; <span class="text-gold">PROMO STUDIO</span></h2>
+          </div>
+        </div>
+
+        <div id="promo-filters" class="tabs-row">
+          <button type="button" class="tab-btn active p-filter" data-filter="All">All</button>
+          <button type="button" class="tab-btn p-filter" data-filter="Game Promo">Game Promo</button>
+          <button type="button" class="tab-btn p-filter" data-filter="Gameplay Video">Gameplay Video</button>
+          <button type="button" class="tab-btn p-filter" data-filter="Poster/Banner">Poster/Banner</button>
+          <button type="button" class="tab-btn p-filter" data-filter="New Update">New Update</button>
+        </div>
+
+        <div id="promo-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION H: JOIN THE TEAM ==================== -->
+    <section id="join">
+      <div class="container" style="max-width:860px;">
+        <div class="section-header" style="justify-content:center;text-align:center;">
+          <div>
+            <div class="section-kicker" style="color:#DC2626;">Section H // Recruitment &amp; Partnerships</div>
+            <h2 class="section-title">JOIN THE <span class="text-gold">TEAM</span></h2>
+          </div>
+        </div>
+        <div class="glass card">
+          <div id="join-tabs" class="tabs-row" style="justify-content:center;">
+            <button type="button" class="tab-btn active j-tab" data-type="Player Recruitment">Player Recruitment</button>
+            <button type="button" class="tab-btn j-tab" data-type="Collaboration">Collaboration</button>
+            <button type="button" class="tab-btn j-tab" data-type="Sponsorship">Sponsorship</button>
+          </div>
+          <form id="join-form">
+            <input type="hidden" id="enquiry-type" value="Player Recruitment" />
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="app-name">Full Name / Brand *</label>
+                <input id="app-name" type="text" required class="form-input" placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="app-ign">In-Game Name / Handle</label>
+                <input id="app-ign" type="text" class="form-input" placeholder="e.g., Superstar" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="app-contact">Email or WhatsApp *</label>
+              <input id="app-contact" type="text" required class="form-input" placeholder="you@example.com or WhatsApp" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="app-msg">Message *</label>
+              <textarea id="app-msg" rows="3" required class="form-input" placeholder="Tell us about your role or proposal..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION I: CONTACT & SOCIAL MEDIA ==================== -->
+    <section id="contact" class="section-alt">
+      <div class="container">
+        <div class="section-header" style="justify-content:center;text-align:center;">
+          <div>
+            <div class="section-kicker">Section I // Connect</div>
+            <h2 class="section-title">CONTACT &amp; <span class="text-gold">SOCIALS</span></h2>
+          </div>
+        </div>
+        <div class="grid-4">
+          <a data-link="youtube" href="#" target="_blank" rel="noopener noreferrer" class="glass card" style="text-align:center;">
+            <div class="font-display" style="font-size:12px;color:#DC2626;">YOUTUBE</div>
+            <div style="font-size:12px;color:#a1a1aa;margin-top:4px;">@superstarrff</div>
+          </a>
+          <a data-link="instagramOfficial" href="#" target="_blank" rel="noopener noreferrer" class="glass card" style="text-align:center;">
+            <div class="font-display" style="font-size:12px;color:#F3D37A;">INSTAGRAM OFFICIAL</div>
+            <div style="font-size:12px;color:#a1a1aa;margin-top:4px;">@superstaarff</div>
+          </a>
+          <a data-link="instagramTGL" href="#" target="_blank" rel="noopener noreferrer" class="glass card" style="text-align:center;">
+            <div class="font-display" style="font-size:12px;color:#F3D37A;">TGL ESPORTS IG</div>
+            <div style="font-size:12px;color:#a1a1aa;margin-top:4px;">@tgl_esports_official</div>
+          </a>
+          <a data-link="kick" href="#" target="_blank" rel="noopener noreferrer" class="glass card" style="text-align:center;">
+            <div class="font-display" style="font-size:12px;color:#38BDF8;">KICK LIVE</div>
+            <div style="font-size:12px;color:#a1a1aa;margin-top:4px;">superstarff07</div>
+          </a>
+          <a data-link="discord" href="#" class="glass card" style="text-align:center;">
+            <div class="font-display" style="font-size:12px;color:#a5b4fc;">DISCORD</div>
+            <div style="font-size:12px;color:#71717a;margin-top:4px;">[Add Invite Link]</div>
+          </a>
+          <a data-link="facebook" href="#" class="glass card" style="text-align:center;">
+            <div class="font-display" style="font-size:12px;color:#93c5fd;">FACEBOOK</div>
+            <div style="font-size:12px;color:#71717a;margin-top:4px;">[Add Page Link]</div>
+          </a>
+          <a data-link="whatsapp" href="#" class="glass card" style="text-align:center;">
+            <div class="font-display" style="font-size:12px;color:#6ee7b7;">WHATSAPP</div>
+            <div style="font-size:12px;color:#71717a;margin-top:4px;">[Add Number]</div>
+          </a>
+          <a data-link="email" href="mailto:business@tglesports.example" class="glass card" style="text-align:center;">
+            <div class="font-display" style="font-size:12px;color:#D4AF37;">BUSINESS EMAIL</div>
+            <div style="font-size:12px;color:#a1a1aa;margin-top:4px;">[Edit Email]</div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="font-display text-gold" style="font-size:14px;font-weight:800;letter-spacing:0.18em;">
+          SUPERSTAR GAMING <span style="color:#DC2626;">×</span> TGL ESPORTS
+        </div>
+        <p style="font-size:12px;color:#71717a;margin-top:4px;">Founded by Surya Singh Maurya (Superstar) • Play To Win. Built To Dominate.</p>
+      </div>
+      <div class="font-ui" style="font-size:12px;letter-spacing:0.16em;color:#71717a;text-transform:uppercase;">
+        © <span id="footer-year">2026</span> Superstar Gaming × TGL Esports
+      </div>
+    </div>
+  </footer>
+
+  <!-- Theater Preview Modal -->
+  <div id="theater-modal">
+    <div class="glass theater-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <div>
+          <div id="theater-cat" class="badge"></div>
+          <h3 id="theater-title" class="font-display" style="font-size:20px;margin-top:6px;"></h3>
+        </div>
+        <button id="close-theater-btn" type="button" class="mini-btn danger" style="font-size:12px;padding:8px 12px;">Close ✕</button>
+      </div>
+      <div id="theater-media" class="promo-media" style="border-radius:14px;max-height:70vh;"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="glass">
+    <div id="toast-title" class="font-display" style="font-size:11px;color:#F3D37A;letter-spacing:0.14em;text-transform:uppercase;">Notice</div>
+    <div id="toast-msg" style="font-size:12px;color:#e4e4e7;margin-top:3px;"></div>
+  </div>
+
+  <!-- ==================== CENTRAL OWNER CONFIG (SIRF AAP EDIT KAREIN) ==================== -->
+  <script>
+    const SITE_CONFIG = {
+      heroPortrait: '10084.png',
+      links: {
+        youtube: 'https://youtube.com/@superstarrff?si=D3kKpM76_B0NGYfK',
+        instagramOfficial: 'https://www.instagram.com/superstaarff?jplx=aHZsaG85bWJsODR5',
+        instagramTGL: 'https://www.instagram.com/tgl_esports_official?knvt=MTl2cWQxODRxa2ZoOQ==',
+        kick: 'https://kick.com/superstarff07',
+        discord: '#contact',
+        facebook: '#contact',
+        whatsapp: '#contact',
+        email: 'mailto:business@tglesports.example'
+      },
+      promos: [
+        {
+          id: 'p1',
+          title: 'Official Brand Emblem',
+          category: 'Poster/Banner',
+          type: 'image',
+          src: '10084.png'
+        },
+        {
+          id: 'p2',
+          title: 'Superstar Gaming Highlights',
+          category: 'Gameplay Video',
+          type: 'image',
+          src: '10084.png',
+          link: 'https://youtube.com/@superstarrff?si=D3kKpM76_B0NGYfK'
+        },
+        {
+          id: 'p3',
+          title: 'TGL Season Update Live',
+          category: 'New Update',
+          type: 'image',
+          src: '10084.png',
+          link: 'https://kick.com/superstarff07'
+        }
+      ],
+      team: [
+        { ign: 'SUPERSTAR', realName: 'Surya Singh Maurya', role: 'Founder / IGL', game: 'Free Fire MAX', stat: '[TBD]', color: '#F3D37A' },
+        { ign: 'PLAYER 02', realName: '[Editable Name]', role: 'Rusher', game: 'Free Fire MAX', stat: '[TBD]', color: '#DC2626' },
+        { ign: 'PLAYER 03', realName: '[Editable Name]', role: 'Sniper / Support', game: 'BGMI', stat: '[TBD]', color: '#38BDF8' },
+        { ign: 'PLAYER 04', realName: '[Editable Name]', role: 'Assaulter', game: '[Game]', stat: '[TBD]', color: '#D4AF37' }
+      ],
+      tournaments: {
+        upcoming: [{ title: 'Next Official Tournament [TBD]', game: 'Free Fire MAX', date: 'Date TBA', status: 'Open Slot' }],
+        scrims: [{ title: 'Daily TGL Practice Scrims', game: 'Free Fire MAX / BGMI', date: 'Schedule Editable', status: 'Active' }],
+        schedules: [{ title: 'Match Schedule Placeholder', game: 'All Divisions', date: 'Add Match Time', status: 'TBD' }],
+        results: [{ title: 'No Recorded Results Yet', game: 'Verified Data Only', date: 'Update Anytime', status: 'Pending' }]
+      },
+      achievements: [
+        { value: '[TBD]', label: 'Tournament Wins', color: '#F3D37A' },
+        { value: '[TBD]', label: 'Awards & Honors', color: '#DC2626' },
+        { value: '[TBD]', label: 'YouTube Subscribers', color: '#fff' },
+        { value: '[TBD]', label: 'Instagram Community', color: '#F3D37A' },
+        { value: '[TBD]', label: 'Kick Followers', color: '#38BDF8' }
+      ]
+    };
+
+    // Simple & Smooth Splash Screen Loader
+    (function initSplash() {
+      const pre = document.getElementById('preloader');
+      const bar = document.getElementById('loader-bar');
+      let p = 0;
+      const t = setInterval(() => {
+        p = Math.min(100, p + Math.floor(Math.random() * 18) + 8);
+        if (bar) bar.style.width = p + '%';
+        if (p >= 100) {
+          clearInterval(t);
+          setTimeout(() => pre && pre.classList.add('hidden-loader'), 220);
+        }
+      }, 85);
+      setTimeout(() => { clearInterval(t); pre && pre.classList.add('hidden-loader'); }, 1800);
+    })();
+
+    let toastTimer = null;
+    function showToast(title, msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      document.getElementById('toast-title').textContent = title || 'Notice';
+      document.getElementById('toast-msg').textContent = msg || '';
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 3600);
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function getYouTubeEmbed(url) {
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes('youtu.be')) return 'https://www.youtube.com/embed/' + u.pathname.slice(1);
+        const v = u.searchParams.get('v');
+        if (v) return 'https://www.youtube.com/embed/' + v;
+      } catch (e) {}
+      return null;
+    }
+
+    function renderPromos(filter = 'All') {
+      const grid = document.getElementById('promo-grid');
+      if (!grid) return;
+      const list = filter === 'All' ? SITE_CONFIG.promos : SITE_CONFIG.promos.filter(i => i.category === filter);
+      grid.innerHTML = list.map((item) => {
+        const yt = item.type === 'youtube' ? getYouTubeEmbed(item.src) : null;
+        const mediaHTML = yt
+          ? `<iframe src="${yt}" allowfullscreen></iframe>`
+          : `<img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.title)}" />`;
+        return `<div class="glass promo-card">
+          <div class="promo-media">${mediaHTML}</div>
+          <div style="padding:16px;">
+            <span class="badge">${escapeHTML(item.category)}</span>
+            <h4 class="font-display" style="font-size:15px;margin:8px 0 12px;">${escapeHTML(item.title)}</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="mini-btn open-theater" data-id="${item.id}">View</button>
+              ${item.link ? `<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="border-color:var(--gold);color:var(--gold-light);">Open Link</a>` : ''}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('.open-theater').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = SITE_CONFIG.promos.find(i => i.id === btn.dataset.id);
+          if (!item) return;
+          document.getElementById('theater-cat').textContent = item.category;
+          document.getElementById('theater-title').textContent = item.title;
+          const yt = item.type === 'youtube' ? getYouTubeEmbed(item.src) : null;
+          document.getElementById('theater-media').innerHTML = yt
+            ? `<iframe src="${yt}" allowfullscreen></iframe>`
+            : `<img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.title)}" />`;
+          document.getElementById('theater-modal').classList.add('open');
+        });
+      });
+    }
+
+    function renderTournaments(key) {
+      const box = document.getElementById('tournament-content');
+      if (!box) return;
+      const list = SITE_CONFIG.tournaments[key] || [];
+      box.innerHTML = list.map(i => (
+        `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:12px;background:rgba(7,7,9,0.7);border:1px solid rgba(255,255,255,0.08);">
+          <div>
+            <div class="font-display" style="font-size:14px;font-weight:700;">${escapeHTML(i.title)}</div>
+            <div style="font-size:12px;color:#a1a1aa;">${escapeHTML(i.game)} • ${escapeHTML(i.date)}</div>
+          </div>
+          <span class="badge">${escapeHTML(i.status)}</span>
+        </div>`
+      )).join('');
+    }
+
+    function initThreeArena() {
+      try {
+        const canvas = document.getElementById('arena-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x070709, 0.045);
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 2, 8.5);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const grid = new THREE.GridHelper(36, 36, 0xD4AF37, 0x1c1d26);
+        grid.position.y = -2.2;
+        grid.material.opacity = 0.24;
+        grid.material.transparent = true;
+        scene.add(grid);
+
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(4.2, 0.035, 16, 80),
+          new THREE.MeshBasicMaterial({ color: 0xD4AF37, transparent: true, opacity: 0.42 })
+        );
+        ring.position.set(0, 0.4, -5.5);
+        scene.add(ring);
+
+        const count = window.innerWidth < 768 ? 100 : 220;
+        const pos = new Float32Array(count * 3);
+        const col = new Float32Array(count * 3);
+        const cGold = new THREE.Color(0xD4AF37);
+        const cRed = new THREE.Color(0xDC2626);
+        for (let i = 0; i < count; i++) {
+          pos[i * 3] = (Math.random() - 0.5) * 22;
+          pos[i * 3 + 1] = (Math.random() - 0.3) * 11;
+          pos[i * 3 + 2] = (Math.random() - 0.5) * 16;
+          const c = Math.random() > 0.35 ? cGold : cRed;
+          col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+        const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.07, vertexColors: true, transparent: true, opacity: 0.78 }));
+        scene.add(particles);
+
+        let tx = 0, ty = 0;
+        window.addEventListener('mousemove', (e) => {
+          tx = (e.clientX / window.innerWidth - 0.5) * 1.2;
+          ty = (e.clientY / window.innerHeight - 0.5) * 0.6;
+        }, { passive: true });
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          camera.position.x += (tx - camera.position.x) * 0.035;
+          camera.position.y += (2 - ty - camera.position.y) * 0.035;
+          camera.lookAt(0, 0.2, -4);
+          ring.rotation.z += 0.0012;
+          particles.rotation.y += 0.0007;
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      const heroImg = document.getElementById('hero-portrait-img');
+      if (heroImg && SITE_CONFIG.heroPortrait) heroImg.src = SITE_CONFIG.heroPortrait;
+
+      document.querySelectorAll('[data-link]').forEach(el => {
+        const key = el.getAttribute('data-link');
+        if (SITE_CONFIG.links[key]) el.setAttribute('href', SITE_CONFIG.links[key]);
+      });
+
+      document.getElementById('team-grid').innerHTML = SITE_CONFIG.team.map(p => (
+        `<div class="glass card">
+          <div style="aspect-ratio:4/3;border-radius:12px;background:#0c0d12;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:#71717a;font-size:11px;margin-bottom:14px;">[Player Photo Slot]</div>
+          <div class="font-ui" style="font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:${p.color};">${escapeHTML(p.role)}</div>
+          <h3 class="font-display" style="font-size:18px;margin:2px 0;">${escapeHTML(p.ign)}</h3>
+          <p style="font-size:12px;color:#a1a1aa;">${escapeHTML(p.realName)} • ${escapeHTML(p.game)}</p>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;font-size:12px;">
+            <span style="color:#a1a1aa;">Stats</span><span style="color:#F3D37A;font-weight:700;">${escapeHTML(p.stat)}</span>
+          </div>
+        </div>`
+      )).join('');
+
+      document.getElementById('achievements-grid').innerHTML = SITE_CONFIG.achievements.map(a => (
+        `<div class="glass card" style="text-align:center;">
+          <div class="font-display" style="font-size:22px;font-weight:900;color:${a.color};">${escapeHTML(a.value)}</div>
+          <div class="font-ui" style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#a1a1aa;margin-top:6px;">${escapeHTML(a.label)}</div>
+        </div>`
+      )).join('');
+
+      renderTournaments('upcoming');
+      renderPromos('All');
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => drawer.classList.toggle('open'));
+        drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+      }
+
+      document.querySelectorAll('#tournament-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#tournament-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTournaments(btn.dataset.tab);
+        });
+      });
+
+      document.querySelectorAll('.p-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.p-filter').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderPromos(btn.dataset.filter);
+        });
+      });
+
+      document.querySelectorAll('.j-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.j-tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('enquiry-type').value = btn.dataset.type;
+        });
+      });
+
+      document.getElementById('join-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('enquiry-type').value;
+        const name = document.getElementById('app-name').value.trim();
+        showToast(type + ' Received', 'Thank you, ' + name + '. Connect this form to your email/backend when deploying.');
+        e.target.reset();
+      });
+
+      document.getElementById('close-theater-btn').addEventListener('click', () => {
+        document.getElementById('theater-modal').classList.remove('open');
+        document.getElementById('theater-media').innerHTML = '';
+      });
+
+      const stage = document.getElementById('hero-stage');
+      if (stage) {
+        stage.addEventListener('mousemove', (e) => {
+          const r = stage.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          stage.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
+        });
+        stage.addEventListener('mouseleave', () => { stage.style.transform = ''; });
+      }
+    });
+
+    window.addEventListener('load', () => {
+      initThreeArena();
+      try { if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
