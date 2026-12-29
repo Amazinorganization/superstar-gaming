@@ -728,38 +728,17 @@
       <div class="container" style="max-width:860px;">
         <div class="section-header" style="justify-content:center;text-align:center;">
           <div>
-            <div class="section-kicker" style="color:#DC2626;">Section H // Recruitment &amp; Partnerships</div>
+            <div class="section-kicker" style="color:#DC2626;">Section H // Player Recruitment</div>
             <h2 class="section-title">JOIN THE <span class="text-gold">TEAM</span></h2>
+            <p class="section-desc" style="margin:14px auto 0;text-align:center;">Want to compete with TGL ESPORTS? Submit your Free Fire player application through our official registration form.</p>
           </div>
         </div>
-        <div class="glass card">
-          <div id="join-tabs" class="tabs-row" style="justify-content:center;">
-            <button type="button" class="tab-btn active j-tab" data-type="Player Recruitment">Player Recruitment</button>
-            <button type="button" class="tab-btn j-tab" data-type="Collaboration">Collaboration</button>
-            <button type="button" class="tab-btn j-tab" data-type="Sponsorship">Sponsorship</button>
-          </div>
-          <form id="join-form">
-            <input type="hidden" id="enquiry-type" value="Player Recruitment" />
-            <div class="grid-2">
-              <div class="form-group">
-                <label class="form-label" for="app-name">Full Name / Brand *</label>
-                <input id="app-name" type="text" required class="form-input" placeholder="Your name" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="app-ign">In-Game Name / Handle</label>
-                <input id="app-ign" type="text" class="form-input" placeholder="e.g., Superstar" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="app-contact">Email or WhatsApp *</label>
-              <input id="app-contact" type="text" required class="form-input" placeholder="you@example.com or WhatsApp" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="app-msg">Message *</label>
-              <textarea id="app-msg" rows="3" required class="form-input" placeholder="Tell us about your role or proposal..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-gold" style="width:100%;">Submit Application</button>
-          </form>
+        <div class="glass card" style="text-align:center;">
+          <div class="badge">TGL ESPORTS • PLAYER REGISTRATION</div>
+          <h3 class="font-display" style="font-size:20px;margin:18px 0 10px;">YOUR ESPORTS JOURNEY STARTS HERE</h3>
+          <p style="font-size:14px;color:#a1a1aa;max-width:560px;margin:0 auto 22px;">Enter your IGN, Free Fire UID, preferred game mode, role and experience. Our team will review your application.</p>
+          <a href="https://docs.google.com/forms/d/1ZSgFPOlvB2Y27gKYNP_BOw14CMNemRoLXsKD4ECarjU/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width:100%;max-width:420px;">REGISTER NOW ↗</a>
+          <p style="font-size:11px;color:#71717a;margin-top:14px;">The registration form opens securely on Google Forms.</p>
         </div>
       </div>
     </section>
@@ -1158,22 +1137,6 @@
           btn.classList.add('active');
           renderPromos(btn.dataset.filter);
         });
-      });
-
-      document.querySelectorAll('.j-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.j-tab').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById('enquiry-type').value = btn.dataset.type;
-        });
-      });
-
-      document.getElementById('join-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const type = document.getElementById('enquiry-type').value;
-        const name = document.getElementById('app-name').value.trim();
-        showToast(type + ' Received', 'Thank you, ' + name + '. Connect this form to your email/backend when deploying.');
-        e.target.reset();
       });
 
       document.getElementById('close-theater-btn').addEventListener('click', () => {
