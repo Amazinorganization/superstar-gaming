@@ -847,10 +847,16 @@
         }
       ],
       team: [
-        { ign: 'SUPERSTAR', realName: 'Surya Singh Maurya', role: 'Founder / IGL', game: 'Free Fire MAX', stat: '[TBD]', color: '#F3D37A' },
-        { ign: 'PLAYER 02', realName: '[Editable Name]', role: 'Rusher', game: 'Free Fire MAX', stat: '[TBD]', color: '#DC2626' },
-        { ign: 'PLAYER 03', realName: '[Editable Name]', role: 'Sniper / Support', game: 'BGMI', stat: '[TBD]', color: '#38BDF8' },
-        { ign: 'PLAYER 04', realName: '[Editable Name]', role: 'Assaulter', game: '[Game]', stat: '[TBD]', color: '#D4AF37' }
+        { ign: 'SUPERSTAR', realName: 'Surya Singh Maurya', role: 'Founder / IGL', game: 'Free Fire MAX', uid: '[Add Free Fire UID]', stat: '[TBD]', color: '#F3D37A' },
+        { ign: 'PLAYER 02', realName: '[Editable Name]', role: 'Rusher', game: 'Free Fire MAX', uid: '[Add Free Fire UID]', stat: '[TBD]', color: '#DC2626' },
+        { ign: 'PLAYER 03', realName: '[Editable Name]', role: 'Sniper / Support', game: 'Free Fire MAX', uid: '[Add Free Fire UID]', stat: '[TBD]', color: '#38BDF8' },
+        { ign: 'PLAYER 04', realName: '[Editable Name]', role: 'Assaulter', game: 'Free Fire MAX', uid: '[Add Free Fire UID]', stat: '[TBD]', color: '#D4AF37' },
+        { ign: 'PLAYER 05', realName: '[Editable Name]', role: 'Player', game: 'Free Fire MAX', uid: '[Add Free Fire UID]', stat: '[TBD]', color: '#F3D37A' },
+        { ign: 'PLAYER 06', realName: '[Editable Name]', role: 'Player', game: 'Free Fire MAX', uid: '[Add Free Fire UID]', stat: '[TBD]', color: '#DC2626' },
+        { ign: 'PLAYER 07', realName: '[Editable Name]', role: 'Player', game: 'Free Fire MAX', uid: '[Add Free Fire UID]', stat: '[TBD]', color: '#38BDF8' },
+        { ign: 'PLAYER 08', realName: '[Editable Name]', role: 'Player', game: 'Free Fire MAX', uid: '[Add Free Fire UID]', stat: '[TBD]', color: '#D4AF37' },
+        { ign: 'PLAYER 09', realName: '[Editable Name]', role: 'Player', game: 'Free Fire MAX', uid: '[Add Free Fire UID]', stat: '[TBD]', color: '#F3D37A' },
+        { ign: 'PLAYER 10', realName: '[Editable Name]', role: 'Player', game: 'Free Fire MAX', uid: '[Add Free Fire UID]', stat: '[TBD]', color: '#DC2626' }
       ],
       tournaments: {
         upcoming: [{ title: 'Next Official Tournament [TBD]', game: 'Free Fire MAX', date: 'Date TBA', status: 'Open Slot' }],
@@ -1043,6 +1049,7 @@
           <div class="font-ui" style="font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:${p.color};">${escapeHTML(p.role)}</div>
           <h3 class="font-display" style="font-size:18px;margin:2px 0;">${escapeHTML(p.ign)}</h3>
           <p style="font-size:12px;color:#a1a1aa;">${escapeHTML(p.realName)} • ${escapeHTML(p.game)}</p>
+          <p style="font-size:11px;color:#a1a1aa;margin-top:6px;">Free Fire UID: <span style="color:#F3D37A;font-weight:700;">${escapeHTML(p.uid || '[Add Free Fire UID]')}</span></p>
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;font-size:12px;">
             <span style="color:#a1a1aa;">Stats</span><span style="color:#F3D37A;font-weight:700;">${escapeHTML(p.stat)}</span>
           </div>
