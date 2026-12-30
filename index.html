@@ -96,7 +96,14 @@
       padding: 24px;
       transition: opacity 0.55s ease, visibility 0.55s ease;
     }
+
     #preloader.hidden-loader { opacity: 0; visibility: hidden; pointer-events: none; }
+    #splash-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
+    .splash-video-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.18) 55%,rgba(0,0,0,.78)); pointer-events:none; }
+    .splash-controls { position:absolute; left:0; right:0; bottom:max(28px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:12px; z-index:2; }
+    #splash-sound { border:1px solid rgba(255,255,255,.55); color:#fff; background:rgba(0,0,0,.48); border-radius:999px; padding:9px 18px; font:600 11px var(--font-display); letter-spacing:.14em; text-transform:uppercase; }
+    #preloader .splash-bar-wrap { width:min(190px,60vw); }
+    #preloader .splash-sub { color:#fff; text-align:center; text-shadow:0 1px 8px #000; }
     .splash-logo-wrap {
       width: min(360px, 82vw);
       display: flex;
@@ -545,15 +552,17 @@
   <canvas id="arena-canvas"></canvas>
   <div class="cinema-vignette"></div>
 
-  <!-- Simple & Premium Splash Screen (10084.png) -->
+  <!-- Video Splash Screen -->
   <div id="preloader" aria-label="Loading SUPERSTAR GAMING x TGL ESPORTS">
-    <div class="splash-logo-wrap">
-      <img src="10084.png" alt="SUPERSTAR GAMING" />
+    <video id="splash-video" autoplay muted playsinline preload="auto" poster="10084.png">
+      <source src="https://drive.google.com/uc?export=download&id=1_C258TYoydSSeUAATpANf0vRXcaCD5qh" type="video/mp4" />
+    </video>
+    <div class="splash-video-shade"></div>
+    <div class="splash-controls">
+      <button id="splash-sound" type="button" aria-label="Turn splash sound on">Tap for sound</button>
+      <div class="splash-bar-wrap"><div id="loader-bar"></div></div>
+      <div class="splash-sub">SUPERSTAR GAMING × TGL ESPORTS</div>
     </div>
-    <div class="splash-bar-wrap">
-      <div id="loader-bar"></div>
-    </div>
-    <div class="splash-sub">Loading Arena...</div>
   </div>
 
   <!-- Navigation -->
@@ -1039,20 +1048,40 @@
       ]
     };
 
-    // Simple & Smooth Splash Screen Loader
+    // Video splash loader: muted autoplay is browser-friendly; sound starts after a tap.
     (function initSplash() {
       const pre = document.getElementById('preloader');
+      const video = document.getElementById('splash-video');
       const bar = document.getElementById('loader-bar');
-      let p = 0;
-      const t = setInterval(() => {
-        p = Math.min(100, p + Math.floor(Math.random() * 18) + 8);
-        if (bar) bar.style.width = p + '%';
-        if (p >= 100) {
-          clearInterval(t);
-          setTimeout(() => pre && pre.classList.add('hidden-loader'), 220);
-        }
-      }, 85);
-      setTimeout(() => { clearInterval(t); pre && pre.classList.add('hidden-loader'); }, 1800);
+      const sound = document.getElementById('splash-sound');
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (pre) pre.classList.add('hidden-loader');
+      };
+      if (video) {
+        video.addEventListener('timeupdate', () => {
+          if (bar && video.duration) bar.style.width = Math.min(100, (video.currentTime / video.duration) * 100) + '%';
+        });
+        video.addEventListener('ended', finish, { once: true });
+        video.addEventListener('error', () => {
+          if (bar) bar.style.width = '100%';
+          setTimeout(finish, 900);
+        }, { once: true });
+        const playAttempt = video.play();
+        if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
+      }
+      if (sound && video) {
+        sound.addEventListener('click', () => {
+          video.muted = !video.muted;
+          sound.textContent = video.muted ? 'Tap for sound' : 'Sound on';
+          if (!video.paused) return;
+          const playAttempt = video.play();
+          if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
+        });
+      }
+      setTimeout(finish, 14000);
     })();
 
     let toastTimer = null;
