@@ -83,67 +83,6 @@
       background: radial-gradient(circle at center, transparent 48%, rgba(5, 5, 7, 0.82) 100%);
     }
 
-    /* ==================== SIMPLE & PREMIUM SPLASH SCREEN (10084.png) ==================== */
-    #preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #000000;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
-    }
-
-    #preloader.hidden-loader { opacity: 0; visibility: hidden; pointer-events: none; }
-    #splash-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
-    .splash-video-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.18) 55%,rgba(0,0,0,.78)); pointer-events:none; }
-    .splash-controls { position:absolute; left:0; right:0; bottom:max(28px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:12px; z-index:2; }
-    #splash-sound { border:1px solid rgba(255,255,255,.55); color:#fff; background:rgba(0,0,0,.48); border-radius:999px; padding:9px 18px; font:600 11px var(--font-display); letter-spacing:.14em; text-transform:uppercase; }
-    #preloader .splash-bar-wrap { width:min(190px,60vw); }
-    #preloader .splash-sub { color:#fff; text-align:center; text-shadow:0 1px 8px #000; }
-    .splash-logo-wrap {
-      width: min(360px, 82vw);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 24px;
-      animation: splashFloat 2.8s ease-in-out infinite;
-    }
-    .splash-logo-wrap img {
-      width: 100%;
-      max-height: 62vh;
-      object-fit: contain;
-      filter: drop-shadow(0 0 28px rgba(220, 38, 38, 0.35));
-    }
-    @keyframes splashFloat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.025); }
-    }
-    .splash-bar-wrap {
-      width: min(240px, 72vw);
-      height: 3px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    #loader-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--crimson), var(--gold-light), var(--gold));
-      transition: width 0.12s linear;
-    }
-    .splash-sub {
-      margin-top: 12px;
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
     /* ==================== UTILITY CLASSES ==================== */
     .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
     .glass {
@@ -551,36 +490,6 @@
   <div class="fallback-bg"></div>
   <canvas id="arena-canvas"></canvas>
   <div class="cinema-vignette"></div>
-
-  <!-- Video Splash Screen -->
-  <div id="preloader" aria-label="Loading SUPERSTAR GAMING x TGL ESPORTS">
-    <video id="splash-video" autoplay muted playsinline preload="auto" poster="10084.png">
-      <source src="https://drive.google.com/uc?export=download&id=1_C258TYoydSSeUAATpANf0vRXcaCD5qh" type="video/mp4" />
-    </video>
-    <div class="splash-video-shade"></div>
-    <div class="splash-controls">
-      <button id="splash-sound" type="button" aria-label="Turn splash sound on">Tap for sound</button>
-      <div class="splash-bar-wrap"><div id="loader-bar"></div></div>
-      <div class="splash-sub">SUPERSTAR GAMING × TGL ESPORTS</div>
-    </div>
-  </div>
-
-  <!-- Independent splash failsafe: works even if the main app script has an error -->
-  <script>
-    (function () {
-      var splash = document.getElementById('preloader');
-      if (!splash) return;
-      var dismiss = function () { splash.classList.add('hidden-loader'); };
-      var skip = document.createElement('button');
-      skip.type = 'button';
-      skip.textContent = 'SKIP INTRO';
-      skip.setAttribute('aria-label', 'Skip intro and open website');
-      skip.style.cssText = 'position:absolute;top:max(22px,env(safe-area-inset-top));right:18px;z-index:5;padding:10px 14px;border:1px solid rgba(255,255,255,.55);border-radius:20px;background:rgba(0,0,0,.6);color:#fff;font:600 11px Arial,sans-serif;letter-spacing:1px;';
-      skip.addEventListener('click', dismiss);
-      splash.appendChild(skip);
-      window.setTimeout(dismiss, 5000);
-    })();
-  </script>
 
   <!-- Navigation -->
   <header>
@@ -1064,42 +973,6 @@
         { value: '[TBD]', label: 'Kick Followers', color: '#38BDF8' }
       ]
     };
-
-    // Video splash loader: muted autoplay is browser-friendly; sound starts after a tap.
-    (function initSplash() {
-      const pre = document.getElementById('preloader');
-      const video = document.getElementById('splash-video');
-      const bar = document.getElementById('loader-bar');
-      const sound = document.getElementById('splash-sound');
-      let finished = false;
-      const finish = () => {
-        if (finished) return;
-        finished = true;
-        if (pre) pre.classList.add('hidden-loader');
-      };
-      if (video) {
-        video.addEventListener('timeupdate', () => {
-          if (bar && video.duration) bar.style.width = Math.min(100, (video.currentTime / video.duration) * 100) + '%';
-        });
-        video.addEventListener('ended', finish, { once: true });
-        video.addEventListener('error', () => {
-          if (bar) bar.style.width = '100%';
-          setTimeout(finish, 900);
-        }, { once: true });
-        const playAttempt = video.play();
-        if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
-      }
-      if (sound && video) {
-        sound.addEventListener('click', () => {
-          video.muted = !video.muted;
-          sound.textContent = video.muted ? 'Tap for sound' : 'Sound on';
-          if (!video.paused) return;
-          const playAttempt = video.play();
-          if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
-        });
-      }
-      setTimeout(finish, 14000);
-    })();
 
     let toastTimer = null;
     function showToast(title, msg) {
