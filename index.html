@@ -355,6 +355,27 @@
       .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
       .hero-actions .btn { width: 100%; }
     }
+
+    /* ==================== GAME DIRECTORY CARDS ==================== */
+    .game-directory-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .game-directory-card { min-width:0; padding:16px; display:flex; align-items:center; gap:16px; border-color:rgba(56,189,248,.24); transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+    .game-directory-card:hover { transform:translateY(-3px); border-color:rgba(56,189,248,.65); box-shadow:0 14px 34px rgba(0,0,0,.35); }
+    .game-mark { width:88px; height:88px; flex:0 0 88px; border-radius:18px; display:grid; place-items:center; font-family:var(--font-display); font-size:20px; font-weight:900; letter-spacing:-.04em; border:1px solid rgba(255,255,255,.18); box-shadow:inset 0 1px 12px rgba(255,255,255,.12); }
+    .mark-blue { background:linear-gradient(145deg,#b8e9ff,#245a83 65%,#10263e); color:#fff; }
+    .mark-gold { background:linear-gradient(145deg,#ffe5a0,#9b7026 65%,#382a17); color:#fff; }
+    .mark-red { background:linear-gradient(145deg,#ffb47d,#a43c32 65%,#421b25); color:#fff; }
+    .mark-cyan { background:linear-gradient(145deg,#9bf3f4,#237b9b 65%,#15344c); color:#fff; }
+    .mark-slate { background:linear-gradient(145deg,#dce8f4,#526b83 65%,#172638); color:#fff; }
+    .mark-orange { background:linear-gradient(145deg,#ffe0a0,#bc592b 65%,#482027); color:#fff; }
+    .mark-purple { background:linear-gradient(145deg,#e2d2ff,#6552a0 65%,#211b43); color:#fff; }
+    .game-copy { min-width:0; flex:1; }
+    .game-copy h3 { font-size:16px; line-height:1.3; margin-bottom:5px; overflow-wrap:anywhere; }
+    .game-publisher { color:#b7c7ff; font-size:11px; line-height:1.45; }
+    .game-description { color:#a1a1aa; font-size:12px; line-height:1.5; margin:8px 0 10px; }
+    .game-copy .badge { font-size:9px; letter-spacing:.08em; }
+    @media (max-width:760px) { .game-directory-grid { grid-template-columns:1fr; gap:12px; } .game-directory-card { padding:13px; gap:13px; } .game-mark { width:74px; height:74px; flex-basis:74px; border-radius:15px; font-size:17px; } }
+    @media (max-width:360px) { .game-mark { width:62px; height:62px; flex-basis:62px; font-size:15px; } .game-copy h3 { font-size:14px; } }
+
   </style>
 </head>
 <body>
@@ -532,89 +553,109 @@
             <div class="section-kicker" style="color:#DC2626;">Section B // Organization</div>
             <h2 class="section-title">TGL <span class="text-gold">ESPORTS</span></h2>
           </div>
-          <p class="section-desc">A competitive esports organization powered by discipline, strategy, and raw talent.</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="glass card">
-            <div class="font-display text-gold" style="font-size:24px;font-weight:900;margin-bottom:8px;">01</div>
-            <h3 class="font-display" style="font-size:17px;margin-bottom:8px;">Team Identity</h3>
-            <p style="font-size:14px;color:#a1a1aa;">[Editable: Core philosophy, colors, and competitive values.]</p>
-          </div>
-          <div class="glass-crimson card">
-            <div class="font-display" style="font-size:24px;font-weight:900;color:#f87171;margin-bottom:8px;">02</div>
-            <h3 class="font-display" style="font-size:17px;margin-bottom:8px;">Competitive Vision</h3>
-            <p style="font-size:14px;color:#a1a1aa;">[Editable: Roadmap for official tournaments, scrims, and roster growth.]</p>
-          </div>
-          <div class="glass card" style="border-color:rgba(56,189,248,0.3);">
-            <div class="font-display" style="font-size:24px;font-weight:900;color:#38BDF8;margin-bottom:8px;">03</div>
-            <h3 class="font-display" style="font-size:17px;margin-bottom:8px;">Esports Activities</h3>
-            <p style="font-size:14px;color:#a1a1aa;">Daily scrims, custom rooms, VOD reviews, creator collaborations, and roster tryouts.</p>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;">
-          <a data-link="instagramTGL" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Follow TGL Esports IG</a>
-          <a href="#join" class="btn btn-crimson">Apply For Tryouts</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION C: 3D TEAM SHOWCASE ==================== -->
-    <section id="team">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker">Section C // Official Roster</div>
-            <h2 class="section-title">3D TEAM <span class="text-gold">SHOWCASE</span></h2>
-          </div>
-        </div>
-        <div id="team-grid" class="grid-4"></div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION D: GAME INFORMATION ==================== -->
+         <!-- ==================== SECTION D: GAME INFORMATION ==================== -->
     <section id="games" class="section-alt">
       <div class="container">
         <div class="section-header">
           <div>
             <div class="section-kicker">Section D // Game Directory</div>
-            <h2 class="section-title">GAME <span class="text-gold">INFORMATION</span></h2>
+            <h2 class="section-title">ALL <span class="text-gold">GAMES</span></h2>
           </div>
-          <p class="section-desc">A simple directory of titles connected with the wider mobile gaming and esports community.</p>
+          <p class="section-desc">Explore the titles featured in the mobile gaming community. Publisher and genre details are shown for information.</p>
         </div>
 
-        <div class="glass card" style="max-width:760px;margin:0 auto 24px;text-align:center;border:1px solid rgba(212,175,55,.35);">
-          <span class="badge">INFORMATION POLICY</span>
-          <p style="font-size:13px;color:#d4d4d8;margin-top:10px;">We show basic, factual title and publisher information only. Ratings, download counts, age ratings and availability can change, so they are not shown as fixed facts.</p>
+        <div class="glass card" style="max-width:900px;margin:0 auto 24px;text-align:center;border:1px solid rgba(212,175,55,.35);">
+          <span class="badge">GAME DIRECTORY</span>
+          <p style="font-size:13px;color:#d4d4d8;margin-top:10px;">This is an independent community information page. Ratings, download counts, file sizes and availability can change; no store links or download buttons are provided. The text badges are original design elements, not official game logos.</p>
         </div>
 
-        <div class="grid-3">
-          <article class="glass card" style="padding:20px;">
-            <div style="width:62px;height:62px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#f3d37a,#8b2424);color:#09090b;font-family:var(--font-display);font-size:20px;font-weight:900;">FF</div>
-            <h3 class="font-display" style="font-size:18px;margin:14px 0 6px;">Free Fire India</h3>
-            <p style="font-size:12px;color:#b7c7ff;">Publisher: Garena</p>
-            <p style="font-size:13px;color:#a1a1aa;margin-top:12px;">A mobile battle-royale title in the Free Fire series. Regional release and availability information can change.</p>
-            <span class="badge" style="margin-top:14px;">Availability: check current official notices</span>
+        <div class="game-directory-grid">
+          <article class="glass game-directory-card">
+            <div class="game-mark mark-blue">BA</div>
+            <div class="game-copy">
+              <h3 class="font-display">BGMI Air</h3>
+              <p class="game-publisher">KRAFTON, Inc. • Action • Tactical shooter</p>
+              <p class="game-description">The title and listing details shown in the supplied reference. Check publisher announcements for current product information.</p>
+              <span class="badge">Listing details may change</span>
+            </div>
           </article>
 
-          <article class="glass card" style="padding:20px;">
-            <div style="width:62px;height:62px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#d7e7f5,#263c59);color:#101827;font-family:var(--font-display);font-size:20px;font-weight:900;">BG</div>
-            <h3 class="font-display" style="font-size:18px;margin:14px 0 6px;">BGMI</h3>
-            <p style="font-size:12px;color:#b7c7ff;">Publisher: KRAFTON</p>
-            <p style="font-size:13px;color:#a1a1aa;margin-top:12px;">Battlegrounds Mobile India is a mobile battle-royale title published by KRAFTON.</p>
-            <span class="badge" style="margin-top:14px;">Publisher information</span>
+          <article class="glass game-directory-card">
+            <div class="game-mark mark-gold">HOK</div>
+            <div class="game-copy">
+              <h3 class="font-display">Honor of Kings</h3>
+              <p class="game-publisher">Level Infinite • Strategy • MOBA</p>
+              <p class="game-description">A team-based multiplayer online battle arena title.</p>
+              <span class="badge">MOBA</span>
+            </div>
           </article>
 
-          <article class="glass card" style="padding:20px;">
-            <div style="width:62px;height:62px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#c9f0ff,#285879);color:#10283a;font-family:var(--font-display);font-size:20px;font-weight:900;">BA</div>
-            <h3 class="font-display" style="font-size:18px;margin:14px 0 6px;">BGMI Air</h3>
-            <p style="font-size:12px;color:#b7c7ff;">Publisher / release: Not confirmed</p>
-            <p style="font-size:13px;color:#a1a1aa;margin-top:12px;">This title's current official release and listing details have not been independently confirmed for this directory.</p>
-            <span class="badge" style="margin-top:14px;">Verification pending</span>
+          <article class="glass game-directory-card">
+            <div class="game-mark mark-red">SF2</div>
+            <div class="game-copy">
+              <h3 class="font-display">ScarFall 2.0: Battle Royale</h3>
+              <p class="game-publisher">Blast+ Games • Action • Multiplayer</p>
+              <p class="game-description">A battle-royale title listed in the supplied Google Play reference image.</p>
+              <span class="badge">Multiplayer</span>
+            </div>
           </article>
 
-          <article class="glass card" style="padding:20px;">
+          <article class="glass game-directory-card">
+            <div class="game-mark mark-cyan">FFI</div>
+            <div class="game-copy">
+              <h3 class="font-display">Free Fire India</h3>
+              <p class="game-publisher">Garena • Action</p>
+              <p class="game-description">A regional title in the Free Fire series. Availability and release information can change.</p>
+              <span class="badge">Check current official notices</span>
+            </div>
+          </article>
+
+          <article class="glass game-directory-card">
+            <div class="game-mark mark-slate">BG</div>
+            <div class="game-copy">
+              <h3 class="font-display">BGMI</h3>
+              <p class="game-publisher">KRAFTON • Action</p>
+              <p class="game-description">Battlegrounds Mobile India, a mobile battle-royale title published by KRAFTON.</p>
+              <span class="badge">Publisher information</span>
+            </div>
+          </article>
+
+          <article class="glass game-directory-card">
+            <div class="game-mark mark-orange">MAX</div>
+            <div class="game-copy">
+              <h3 class="font-display">Free Fire MAX</h3>
+              <p class="game-publisher">Garena • Action</p>
+              <p class="game-description">An enhanced edition in the Free Fire series. Features and regional availability may vary.</p>
+              <span class="badge">Publisher information</span>
+            </div>
+          </article>
+
+          <article class="glass game-directory-card">
+            <div class="game-mark mark-purple">5v5</div>
+            <div class="game-copy">
+              <h3 class="font-display">MOBA Legends: 5v5!</h3>
+              <p class="game-publisher">Vizta Games • Strategy • MOBA</p>
+              <p class="game-description">A multiplayer online battle arena title built around team-based 5v5 matches.</p>
+              <span class="badge">MOBA</span>
+            </div>
+          </article>
+
+          <article class="glass game-directory-card">
+            <div class="game-mark mark-cyan">SL</div>
+            <div class="game-copy">
+              <h3 class="font-display">Shadowgun Legends: Online FPS</h3>
+              <p class="game-publisher">Deca Games • Action • Online multiplayer</p>
+              <p class="game-description">An online science-fiction action title listed in the supplied reference image.</p>
+              <span class="badge">Online multiplayer</span>
+            </div>
+          </article>
+        </div>
+
+        <p style="font-size:11px;color:#71717a;text-align:center;margin-top:18px;">SUPERSTAR GAMING × TGL ESPORTS is an independent community website and is not presented as an official publisher website.</p>
+      </div>
+    </section>
+
+dding:20px;">
             <div style="width:62px;height:62px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#ffcb87,#7d2e35);color:#30131c;font-family:var(--font-display);font-size:20px;font-weight:900;">FM</div>
             <h3 class="font-display" style="font-size:18px;margin:14px 0 6px;">Free Fire MAX</h3>
             <p style="font-size:12px;color:#b7c7ff;">Publisher: Garena</p>
