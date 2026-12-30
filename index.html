@@ -509,19 +509,32 @@
     }
 
 
-    /* Mobile performance tuning: keep the visual style while reducing GPU load */
+    /* MOBILE SCROLL PERFORMANCE: prioritize responsive scrolling */
     @media (max-width: 767px) {
-      .glass, .glass-crimson {
-        -webkit-backdrop-filter: blur(6px);
-        backdrop-filter: blur(6px);
+      html { scroll-behavior: auto !important; }
+      .glass, .glass-crimson, .card {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        box-shadow: 0 5px 16px rgba(0,8,24,.22) !important;
       }
-      #arena-canvas { opacity: .48; }
-      .cinema-vignette { opacity: .55; }
+      #arena-canvas { display: none !important; }
+      body::before, #hero::before, #hero::after,
+      .hero-content, .hero-badge, .hero-h1, .stage-wrap,
+      #hero-stage::before, .portrait-rim {
+        animation: none !important;
+      }
+      #hero-stage { transform: none !important; }
+      .hero-h1 { text-shadow: none !important; }
+      .hero-actions .btn, .game-directory-card, .promo-card { transition: none !important; }
+      .hero-actions .btn:hover, .game-directory-card:hover {
+        transform: none !important; box-shadow: none !important;
+      }
+      .cinema-vignette { display: none !important; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
       #arena-canvas { display: none !important; }
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -1324,8 +1337,7 @@
       }
     });
 
-    window.addEventListener('load', () => {
-      initThreeArena();
+    window.addEventListener('load', () => {\n      if (!window.matchMedia('(max-width: 767px)').matches) initThreeArena();
       try { if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger); } catch (e) {}
     });
   </script>
