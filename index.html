@@ -981,9 +981,9 @@
 
         <div id="promo-filters" class="tabs-row">
           <button type="button" class="tab-btn active p-filter" data-filter="All">All</button>
-          <button type="button" class="tab-btn p-filter" data-filter="Game Promo">Game Promo</button>
-          <button type="button" class="tab-btn p-filter" data-filter="Gameplay Video">Gameplay Video</button>
-          <button type="button" class="tab-btn p-filter" data-filter="Poster/Banner">Poster/Banner</button>
+          <button type="button" class="tab-btn p-filter" data-filter="Free Fire">Free Fire</button>
+          <button type="button" class="tab-btn p-filter" data-filter="BGMI">BGMI</button>
+          <button type="button" class="tab-btn p-filter" data-filter="Honor of Kings">Honor of Kings</button>
           <button type="button" class="tab-btn p-filter" data-filter="New Update">New Update</button>
         </div>
 
@@ -1110,7 +1110,7 @@
         {
           id: 'p1',
           title: 'Official Brand Emblem',
-          category: 'Poster/Banner',
+          category: 'BGMI',
           type: 'youtube',
           src: 'https://www.youtube.com/live/1c5dm-KP5YE',
           link: 'https://www.youtube.com/live/1c5dm-KP5YE'
@@ -1118,7 +1118,7 @@
         {
           id: 'p2',
           title: 'Superstar Gaming Highlights',
-          category: 'Gameplay Video',
+          category: 'Free Fire',
           type: 'image',
           src: '10084.png',
           link: 'https://youtube.com/@superstarrff?si=D3kKpM76_B0NGYfK'
@@ -1134,7 +1134,7 @@
         {
           id: 'p4',
           title: 'Winterland Information',
-          category: 'Gameplay Video',
+          category: 'Free Fire',
           type: 'youtube',
           src: 'https://youtu.be/PMQNInf1CQs?si=iqS405KB-gxa2eYs',
           link: 'https://youtu.be/PMQNInf1CQs'
@@ -1142,7 +1142,7 @@
         {
           id: 'p5',
           title: 'Honor of Kings 👑 Gameplay',
-          category: 'Gameplay Video',
+          category: 'Honor of Kings',
           type: 'youtube',
           src: 'https://youtu.be/ZwS_c1Fc8UY?si=82MskFr4LyU5HSf1',
           link: 'https://youtu.be/ZwS_c1Fc8UY'
@@ -1227,7 +1227,9 @@
     function renderPromos(filter = 'All') {
       const grid = document.getElementById('promo-grid');
       if (!grid) return;
-      const list = filter === 'All' ? SITE_CONFIG.promos : SITE_CONFIG.promos.filter(i => i.category === filter);
+      const priority = { 'Free Fire': 0, 'BGMI': 1, 'Honor of Kings': 2 };
+      const ordered = [...SITE_CONFIG.promos].sort((a, b) => (priority[a.category] ?? 3) - (priority[b.category] ?? 3));
+      const list = filter === 'All' ? ordered : ordered.filter(i => i.category === filter);
       grid.innerHTML = list.map((item) => {
         const yt = item.type === 'youtube' ? getYouTubeEmbed(item.src) : null;
         const mediaHTML = yt
