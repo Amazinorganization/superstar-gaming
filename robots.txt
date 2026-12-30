@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amazinorganization.github.io/superstar-gaming/sitemap.xml
