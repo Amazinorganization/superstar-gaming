@@ -482,9 +482,44 @@
       #arena-canvas { display: none !important; }
       *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
     }
+
+    /* Intro video splash */
+    #intro-splash {
+      position: fixed; inset: 0; z-index: 99999; display: grid;
+      place-items: center; overflow: hidden; background: #05070d;
+      opacity: 1; visibility: visible; transition: opacity .55s ease, visibility .55s ease;
+    }
+    #intro-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    #intro-splash video {
+      width: 100%; height: 100%; object-fit: cover; background: #05070d;
+    }
+    #intro-splash .splash-controls {
+      position: absolute; right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom)); display: flex; gap: 10px;
+    }
+    #intro-splash button {
+      border: 1px solid rgba(255,255,255,.55); border-radius: 999px;
+      padding: 11px 17px; color: #fff; background: rgba(5,7,13,.72);
+      font: 700 12px/1.2 inherit; letter-spacing: .08em; cursor: pointer;
+    }
+    body.intro-playing { overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      #intro-splash { transition: none; }
+    }
   </style>
 </head>
-<body>
+<body class="intro-playing">
+
+  <div id="intro-splash" role="dialog" aria-label="SUPERSTAR intro">
+    <video id="intro-splash-video" autoplay muted playsinline preload="auto" poster="10084.png">
+      <source src="splash-video.mp4" type="video/mp4">
+    </video>
+    <div class="splash-controls">
+      <button type="button" id="intro-sound-btn" aria-label="Turn sound on">SOUND OFF</button>
+      <button type="button" id="intro-skip-btn">SKIP INTRO</button>
+    </div>
+  </div>
+
 
   <!-- Safe Fallback Background + WebGL Arena Canvas -->
   <div class="fallback-bg"></div>
@@ -1261,5 +1296,35 @@
       try { if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger); } catch (e) {}
     });
   </script>
-</body>
+
+  <script>
+    (() => {
+      const splash = document.getElementById('intro-splash');
+      const video = document.getElementById('intro-splash-video');
+      const skip = document.getElementById('intro-skip-btn');
+      const sound = document.getElementById('intro-sound-btn');
+      if (!splash || !video) return;
+      let closed = false;
+      const closeSplash = () => {
+        if (closed) return;
+        closed = true;
+        splash.classList.add('is-hidden');
+        document.body.classList.remove('intro-playing');
+        video.pause();
+        window.setTimeout(() => splash.remove(), 700);
+      };
+      skip.addEventListener('click', closeSplash);
+      sound.addEventListener('click', () => {
+        video.muted = !video.muted;
+        sound.textContent = video.muted ? 'SOUND OFF' : 'SOUND ON';
+        sound.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Turn sound off');
+      });
+      video.addEventListener('ended', closeSplash, { once: true });
+      video.addEventListener('error', closeSplash, { once: true });
+      window.setTimeout(closeSplash, 12500);
+      const playAttempt = video.play();
+      if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(closeSplash);
+    })();
+  </script>
+  </body>
 </html>
