@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>SUPERSTAR GAMING × TGL ESPORTS | Official 3D Esports Universe</title>
   <meta name="description" content="Official esports universe of SUPERSTAR GAMING (Surya Singh Maurya) and TGL ESPORTS. Play to win. Built to dominate." />
-  <meta name="theme-color" content="#050507" />
+  <meta name="theme-color" content="#061225" />
   <meta property="og:title" content="SUPERSTAR GAMING × TGL ESPORTS" />
   <meta property="og:description" content="Play to win. Built to dominate. Official hub for Superstar Gaming and TGL Esports." />
   <meta property="og:type" content="website" />
@@ -375,6 +375,85 @@
     .game-copy .badge { font-size:9px; letter-spacing:.08em; }
     @media (max-width:760px) { .game-directory-grid { grid-template-columns:1fr; gap:12px; } .game-directory-card { padding:13px; gap:13px; } .game-mark { width:74px; height:74px; flex-basis:74px; border-radius:15px; font-size:17px; } }
     @media (max-width:360px) { .game-mark { width:62px; height:62px; flex-basis:62px; font-size:15px; } .game-copy h3 { font-size:14px; } }
+
+
+    /* ==================== WINTER AURORA THEME OVERRIDES ==================== */
+    :root {
+      --bg:#061225;
+      --panel:rgba(7,24,48,.84);
+      --panel-crimson:rgba(8,25,49,.88);
+      --gold:#66c8ff;
+      --gold-light:#c6edff;
+      --gold-dark:#2876b4;
+      --crimson:#2589d8;
+      --crimson-deep:#164d89;
+      --eblue:#78d8ff;
+      --eblue-deep:#2563eb;
+      --text:#f2f8ff;
+      --muted:#a9bfd4;
+      --border:rgba(111,196,255,.30);
+      --border-soft:rgba(192,225,255,.12);
+    }
+    html,body { background-color:#061225; }
+    body {
+      background-image:
+        radial-gradient(ellipse at 50% -12%,rgba(36,128,204,.28),transparent 48%),
+        linear-gradient(180deg,#061225 0%,#091a33 52%,#061225 100%);
+    }
+    .fallback-bg {
+      background:
+        radial-gradient(circle at 78% 22%,rgba(56,164,232,.20),transparent 42%),
+        radial-gradient(circle at 18% 72%,rgba(28,93,157,.22),transparent 46%),
+        radial-gradient(circle at 50% 100%,rgba(37,99,235,.16),transparent 44%),
+        linear-gradient(180deg,#061225 0%,#0a1e3a 50%,#061225 100%);
+    }
+    .cinema-vignette { background:radial-gradient(circle at center,transparent 48%,rgba(2,9,22,.72) 100%); }
+    .text-gold {
+      background:linear-gradient(135deg,#e7f8ff 0%,#82d5ff 48%,#3a91d0 72%,#d8f4ff 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .glass,.glass-crimson {
+      background:rgba(7,24,48,.82);
+      border-color:rgba(111,196,255,.25);
+      box-shadow:0 18px 44px rgba(0,8,24,.52),inset 0 1px 0 rgba(220,244,255,.06);
+    }
+    .glass-crimson { border-color:rgba(56,153,224,.38); }
+    .btn-gold,.nav-cta {
+      background:linear-gradient(135deg,#d9f4ff,#68c6f5,#2679bd);
+      color:#041426 !important;
+      box-shadow:0 0 22px rgba(78,179,239,.28);
+    }
+    .btn-crimson { background:linear-gradient(135deg,#164d89,#2589d8);color:#fff; }
+    .btn-blue { background:rgba(37,99,235,.20);border-color:rgba(120,216,255,.6);color:#a9e7ff; }
+    .btn-outline { border-color:rgba(111,196,255,.5);color:#c6edff; }
+    .brand-icon { background:linear-gradient(135deg,rgba(90,185,239,.28),rgba(22,77,137,.48));border-color:rgba(111,196,255,.58); }
+    .nav-links a:hover,.hero-socials a:hover { color:#c6edff; }
+    .hero-tagline { border-left-color:#66c8ff; }
+    .dot-pulse { background:#57c7ff;box-shadow:0 0 10px #57c7ff; }
+    .section-kicker { color:#83d5ff; }
+    .badge { background:rgba(70,163,224,.14);border-color:rgba(111,196,255,.4);color:#c6edff; }
+    .tab-btn.active { background:linear-gradient(135deg,#d9f4ff,#4ba9e3);color:#041426;border-color:#83d5ff; }
+    .form-input:focus { border-color:#83d5ff; }
+    .timeline { border-left-color:rgba(111,196,255,.4); }
+    .timeline-item::before { background:#83d5ff; }
+    #toast-title { color:#c6edff !important; }
+    footer { background:rgba(4,15,32,.96);border-top-color:rgba(111,196,255,.3); }
+    .game-directory-card { background:rgba(7,24,48,.88); }
+    .game-publisher { color:#b9e5ff; }
+    #arena-canvas { opacity:.72; }
+    body::before {
+      content:"";position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.34;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%,#eaf8ff 98%,transparent),
+        radial-gradient(1.5px 1.5px at 76% 24%,#d7f1ff 98%,transparent),
+        radial-gradient(2px 2px at 42% 62%,#fff 98%,transparent),
+        radial-gradient(1.5px 1.5px at 88% 78%,#d7f1ff 98%,transparent),
+        radial-gradient(1px 1px at 22% 86%,#fff 98%,transparent);
+      background-size:280px 260px,340px 320px,390px 360px,300px 310px,220px 240px;
+      animation:winterDrift 24s linear infinite;
+    }
+    @keyframes winterDrift { from { transform:translateY(-18px); } to { transform:translateY(38px); } }
+    @media (prefers-reduced-motion:reduce) { body::before { animation:none; } }
 
   </style>
 </head>
