@@ -228,8 +228,10 @@
       letter-spacing: 0.08em; text-transform: uppercase;
     }
     #mobile-drawer.open { display: flex; }
-    #mobile-drawer a { padding: 10px 12px; border-radius: 9px; }
+    #mobile-drawer a { padding: 10px 12px; border-radius: 9px; transition:background .2s ease,border-color .2s ease,color .2s ease; border:1px solid transparent; }
     #mobile-drawer a:hover { background: rgba(255,255,255,0.06); color: var(--gold-light); }
+    #mobile-drawer a.menu-link-active { color:var(--gold-light); background:linear-gradient(90deg,rgba(212,175,55,.18),rgba(212,175,55,.05)); border-color:rgba(212,175,55,.48); box-shadow:inset 3px 0 0 var(--gold); }
+    #mobile-drawer a.menu-link-active::after { content:"CURRENT PAGE"; float:right; color:var(--gold-light); font-size:9px; letter-spacing:.12em; padding:3px 6px; border:1px solid rgba(212,175,55,.35); border-radius:5px; }
 
     /* ==================== MAIN SECTIONS ==================== */
     main { position: relative; z-index: 10; }
@@ -1358,10 +1360,42 @@
       const menuBtn = document.getElementById('mobile-menu-btn');
       const drawer = document.getElementById('mobile-drawer');
       if (menuBtn && drawer) {
-        drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        const menuLinks = Array.from(drawer.querySelectorAll('a[href^="#"]'));
+        const setCurrentMenuLink = (id) => {
+          menuLinks.forEach(link => {
+            const active = link.getAttribute('href') === '#' + id;
+            link.classList.toggle('menu-link-active', active);
+            if (active) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          });
+        };
+        menuLinks.forEach(link => link.addEventListener('click', () => {
+          const id = link.getAttribute('href').slice(1);
+          if (id) setCurrentMenuLink(id);
           // Let the clicked anchor navigate; do not call history.back() here.
           if (drawer.classList.contains('open')) closeMobileMenu();
         }));
+
+        // Keep the menu indicator in sync with the section currently on screen.
+        const trackedSections = menuLinks
+          .map(link => document.getElementById(link.getAttribute('href').slice(1)))
+          .filter(Boolean);
+        if ('IntersectionObserver' in window) {
+          const sectionObserver = new IntersectionObserver(entries => {
+            const visible = entries.filter(entry => entry.isIntersecting)
+              .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (visible && !(location.hash === '#team' && visible.target.id !== 'team')) {
+              setCurrentMenuLink(visible.target.id);
+            }
+          }, { rootMargin:'-30% 0px -55% 0px', threshold:[0,0.15,0.35,0.6] });
+          trackedSections.forEach(section => sectionObserver.observe(section));
+        }
+        const syncHash = () => {
+          const id = location.hash.slice(1);
+          if (id && trackedSections.some(section => section.id === id)) setCurrentMenuLink(id);
+        };
+        window.addEventListener('hashchange', syncHash);
+        syncHash();
       }
 
       document.querySelectorAll('#tournament-tabs .tab-btn').forEach(btn => {
