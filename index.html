@@ -584,14 +584,16 @@
         </div>
         <div class="grid-3">
           <div class="glass-crimson card">
-            <span class="badge" style="color:#fca5a5;border-color:rgba(220,38,38,0.5);">Primary</span>
+            <span class="badge" style="color:#fca5a5;border-color:rgba(220,38,38,0.5);">Primary Game</span>
             <h3 class="font-display" style="font-size:22px;margin:14px 0 8px;">FREE FIRE <span style="color:#DC2626;">MAX</span></h3>
-            <p style="font-size:14px;color:#a1a1aa;">Battle royale, clash squad showdowns, custom rooms, and official TGL Esports scrims.</p>
+            <p style="font-size:14px;color:#a1a1aa;margin-bottom:16px;">Battle royale, clash squad showdowns, custom rooms, and official TGL Esports scrims.</p>
+            <a class="btn btn-crimson" href="https://play.google.com/store/apps/details?id=com.dts.freefiremax" target="_blank" rel="noopener noreferrer">DOWNLOAD ON PLAY STORE ↗</a>
           </div>
           <div class="glass card">
-            <span class="badge">Active</span>
+            <span class="badge">Active Game</span>
             <h3 class="font-display" style="font-size:22px;margin:14px 0 8px;">BGMI</h3>
-            <p style="font-size:14px;color:#a1a1aa;">Competitive mobile battlegrounds focusing on rotations, zone control, and team synergy.</p>
+            <p style="font-size:14px;color:#a1a1aa;margin-bottom:16px;">Competitive mobile battlegrounds focusing on rotations, zone control, and team synergy.</p>
+            <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.pubg.imobile" target="_blank" rel="noopener noreferrer">DOWNLOAD ON PLAY STORE ↗</a>
           </div>
           <div class="glass card" style="border-color:rgba(56,189,248,0.35);">
             <span class="badge" style="color:#38BDF8;border-color:rgba(56,189,248,0.45);background:rgba(37,99,235,0.16);">Expansion</span>
@@ -637,6 +639,20 @@
             <p style="font-size:12px;color:#a1a1aa;text-align:center;margin:10px 0 0;">Stream player by Kick. If the channel is offline, the player may show an offline screen.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== LIVE UPDATES ==================== -->
+    <section id="live-updates">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" style="color:#38BDF8;">TGL // Official Bulletin</div>
+            <h2 class="section-title">LIVE <span class="text-gold">UPDATES</span></h2>
+            <p class="section-desc" style="margin-top:10px;">Official announcements, match notices, results and community news.</p>
+          </div>
+        </div>
+        <div id="live-updates-grid" class="grid-3"></div>
       </div>
     </section>
 
@@ -885,6 +901,9 @@
         map: '[Map TBA]',
         note: 'No match is currently marked live. Match details will appear here when updated.'
       },
+      updates: [
+        { title: 'Welcome to TGL ESPORTS', category: 'Announcement', date: 'Official Website', text: 'Follow this section for verified tournament announcements, match schedules and results.' }
+      ],
       tournaments: {
         upcoming: [{ title: 'Next Official Tournament [TBD]', game: 'Free Fire MAX', date: 'Date TBA', status: 'Open Slot' }],
         scrims: [{ title: 'Daily TGL Practice Scrims', game: 'Free Fire MAX / BGMI', date: 'Schedule Editable', status: 'Active' }],
@@ -937,6 +956,9 @@
         if (u.hostname.includes('youtu.be')) return 'https://www.youtube.com/embed/' + u.pathname.slice(1);
         const v = u.searchParams.get('v');
         if (v) return 'https://www.youtube.com/embed/' + v;
+        const parts = u.pathname.split('/').filter(Boolean);
+        const markerIndex = parts.findIndex(part => ['shorts', 'live', 'embed'].includes(part));
+        if (markerIndex >= 0 && parts[markerIndex + 1]) return 'https://www.youtube.com/embed/' + parts[markerIndex + 1];
       } catch (e) {}
       return null;
     }
@@ -998,6 +1020,24 @@
       round.textContent = 'ROUND: ' + (m.round || 'TBA');
       map.textContent = 'MAP: ' + (m.map || 'TBA');
       note.textContent = m.note || '';
+    }
+
+    function renderLiveUpdates() {
+      const box = document.getElementById('live-updates-grid');
+      if (!box) return;
+      const items = SITE_CONFIG.updates || [];
+      if (!items.length) {
+        box.innerHTML = '<div class="glass card">No new announcements yet. Please check back soon.</div>';
+        return;
+      }
+      box.innerHTML = items.map(item => (
+        `<article class="glass card">
+          <span class="badge">${escapeHTML(item.category || 'Update')}</span>
+          <h3 class="font-display" style="font-size:16px;margin:12px 0 6px;">${escapeHTML(item.title)}</h3>
+          <p style="font-size:11px;color:#F3D37A;margin-bottom:10px;">${escapeHTML(item.date || '')}</p>
+          <p style="font-size:13px;color:#a1a1aa;">${escapeHTML(item.text || '')}</p>
+        </article>`
+      )).join('');
     }
 
     function renderTournaments(key) {
@@ -1113,6 +1153,7 @@
       )).join('');
 
       renderLiveMatch();
+      renderLiveUpdates();
       renderTournaments('upcoming');
       renderPromos('All');
 
