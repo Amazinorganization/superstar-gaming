@@ -455,6 +455,18 @@
     @keyframes winterDrift { from { transform:translateY(-18px); } to { transform:translateY(38px); } }
     @media (prefers-reduced-motion:reduce) { body::before { animation:none; } }
 
+  
+    /* WINTER THEME VISIBILITY FIX */
+    html, body { background:#061225 !important; }
+    body { background-image:radial-gradient(ellipse at 50% -10%,rgba(36,128,204,.34),transparent 50%),linear-gradient(180deg,#061225 0%,#091a33 55%,#061225 100%) !important; color:#f2f8ff !important; }
+    .fallback-bg { background:radial-gradient(circle at 78% 22%,rgba(56,164,232,.26),transparent 42%),radial-gradient(circle at 18% 72%,rgba(28,93,157,.26),transparent 46%),linear-gradient(180deg,#061225 0%,#0a1e3a 50%,#061225 100%) !important; }
+    .glass, .glass-crimson, .card { background-color:rgba(7,24,48,.92) !important; border-color:rgba(111,196,255,.42) !important; }
+    .section-alt { background-color:rgba(8,25,48,.72) !important; }
+    .section-kicker, .hero-tagline, .nav-links a:hover { color:#83d5ff !important; }
+    .btn-gold, .nav-cta { background:linear-gradient(135deg,#d9f4ff,#68c6f5,#2679bd) !important; color:#041426 !important; }
+    .btn-crimson { background:linear-gradient(135deg,#164d89,#2589d8) !important; }
+    .badge { background:rgba(70,163,224,.20) !important; border-color:rgba(111,196,255,.5) !important; color:#d5f1ff !important; }
+
   </style>
 </head>
 <body>
