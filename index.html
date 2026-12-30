@@ -1366,7 +1366,8 @@
       }
     });
 
-    window.addEventListener('load', () => {\n      if (!window.matchMedia('(max-width: 767px)').matches) initThreeArena();
+    window.addEventListener('load', () => {
+      if (!window.matchMedia('(max-width: 767px)').matches) initThreeArena();
       try { if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger); } catch (e) {}
     });
   </script>
