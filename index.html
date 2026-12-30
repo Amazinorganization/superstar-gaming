@@ -508,6 +508,21 @@
       .hero-actions .btn { transition:none !important; }
     }
 
+
+    /* Mobile performance tuning: keep the visual style while reducing GPU load */
+    @media (max-width: 767px) {
+      .glass, .glass-crimson {
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+      }
+      #arena-canvas { opacity: .48; }
+      .cinema-vignette { opacity: .55; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      #arena-canvas { display: none !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
@@ -1258,7 +1273,9 @@
         camera.position.set(0, 2, 8.5);
         const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        const isMobile = window.matchMedia('(max-width: 767px)').matches;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.25));
 
         const grid = new THREE.GridHelper(36, 36, 0xD4AF37, 0x1c1d26);
         grid.position.y = -2.2;
@@ -1273,7 +1290,7 @@
         ring.position.set(0, 0.4, -5.5);
         scene.add(ring);
 
-        const count = window.innerWidth < 768 ? 100 : 220;
+        const count = isMobile ? 45 : 110;
         const pos = new Float32Array(count * 3);
         const col = new Float32Array(count * 3);
         const cGold = new THREE.Color(0xD4AF37);
@@ -1302,8 +1319,13 @@
           renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        function animate() {
-          requestAnimationFrame(animate);
+        let frameId = 0;
+        let lastFrame = 0;
+        const frameInterval = isMobile ? 1000 / 30 : 1000 / 45;
+        function animate(now = 0) {
+          frameId = requestAnimationFrame(animate);
+          if (document.hidden || reduceMotion || now - lastFrame < frameInterval) return;
+          lastFrame = now;
           camera.position.x += (tx - camera.position.x) * 0.035;
           camera.position.y += (2 - ty - camera.position.y) * 0.035;
           camera.lookAt(0, 0.2, -4);
@@ -1311,7 +1333,20 @@
           particles.rotation.y += 0.0007;
           renderer.render(scene, camera);
         }
-        animate();
+        function stopAnimation() {
+          if (frameId) cancelAnimationFrame(frameId);
+          frameId = 0;
+        }
+        function startAnimation() {
+          if (!frameId && !document.hidden && !reduceMotion) frameId = requestAnimationFrame(animate);
+          else if (reduceMotion) renderer.render(scene, camera);
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stopAnimation();
+          else startAnimation();
+        });
+        if (reduceMotion) renderer.render(scene, camera);
+        else startAnimation();
       } catch (e) {}
     }
 
