@@ -1056,6 +1056,14 @@
           type: 'image',
           src: '10084.png',
           link: 'https://kick.com/superstarff07'
+        },
+        {
+          id: 'p4',
+          title: 'Winterland Information',
+          category: 'Gameplay Video',
+          type: 'youtube',
+          src: 'https://youtu.be/PMQNInf1CQs?si=iqS405KB-gxa2eYs',
+          link: 'https://youtu.be/PMQNInf1CQs'
         }
       ],
       team: [
@@ -1133,7 +1141,7 @@
       grid.innerHTML = list.map((item) => {
         const yt = item.type === 'youtube' ? getYouTubeEmbed(item.src) : null;
         const mediaHTML = yt
-          ? `<iframe src="${yt}" allowfullscreen></iframe>`
+          ? `<iframe src="${yt}" title="${escapeHTML(item.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
           : `<img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.title)}" loading="lazy" decoding="async" />`;
         return `<div class="glass promo-card">
           <div class="promo-media">${mediaHTML}</div>
