@@ -1216,36 +1216,21 @@
       )).join('');
     }
 
-    // Keep the mobile drawer in sync with Android/browser Back navigation.
-    let mobileMenuHistoryEntry = false;
+    // Simple, reliable mobile drawer controls.
     function toggleMobileMenu() {
       const drawer = document.getElementById('mobile-drawer');
       const button = document.getElementById('mobile-menu-btn');
       if (!drawer || !button) return;
-      if (drawer.classList.contains('open')) {
-        closeMobileMenu(true);
-      } else {
-        drawer.classList.add('open');
-        button.setAttribute('aria-expanded', 'true');
-        if (!mobileMenuHistoryEntry) {
-          history.pushState({ mobileMenuOpen: true }, '', location.href);
-          mobileMenuHistoryEntry = true;
-        }
-      }
+      const isOpen = drawer.classList.toggle('open');
+      button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
-    function closeMobileMenu(useBackNavigation) {
+    function closeMobileMenu() {
       const drawer = document.getElementById('mobile-drawer');
       const button = document.getElementById('mobile-menu-btn');
       if (drawer) drawer.classList.remove('open');
       if (button) button.setAttribute('aria-expanded', 'false');
-      if (mobileMenuHistoryEntry) {
-        mobileMenuHistoryEntry = false;
-        if (useBackNavigation) history.back();
-      }
     }
-    window.addEventListener('popstate', () => {
-      if (mobileMenuHistoryEntry) closeMobileMenu(false);
-    });
+    window.addEventListener('popstate', closeMobileMenu);
 
     function initThreeArena() {
       try {
@@ -1375,7 +1360,7 @@
       if (menuBtn && drawer) {
         drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
           // Let the clicked anchor navigate; do not call history.back() here.
-          if (drawer.classList.contains('open')) closeMobileMenu(false);
+          if (drawer.classList.contains('open')) closeMobileMenu();
         }));
       }
 
