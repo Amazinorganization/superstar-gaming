@@ -565,6 +565,23 @@
     </div>
   </div>
 
+  <!-- Independent splash failsafe: works even if the main app script has an error -->
+  <script>
+    (function () {
+      var splash = document.getElementById('preloader');
+      if (!splash) return;
+      var dismiss = function () { splash.classList.add('hidden-loader'); };
+      var skip = document.createElement('button');
+      skip.type = 'button';
+      skip.textContent = 'SKIP INTRO';
+      skip.setAttribute('aria-label', 'Skip intro and open website');
+      skip.style.cssText = 'position:absolute;top:max(22px,env(safe-area-inset-top));right:18px;z-index:5;padding:10px 14px;border:1px solid rgba(255,255,255,.55);border-radius:20px;background:rgba(0,0,0,.6);color:#fff;font:600 11px Arial,sans-serif;letter-spacing:1px;';
+      skip.addEventListener('click', dismiss);
+      splash.appendChild(skip);
+      window.setTimeout(dismiss, 5000);
+    })();
+  </script>
+
   <!-- Navigation -->
   <header>
     <nav class="navbar glass">
