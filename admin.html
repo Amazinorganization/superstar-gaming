@@ -1,143 +1,69 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070709">
-<title>TGL ESPORTS | Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TGL ESPORTS | Team Dashboard</title>
 <style>
-:root{color-scheme:dark;--bg:#070709;--panel:#12131a;--gold:#d4af37;--muted:#a1a1aa;--line:rgba(212,175,55,.25)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#251b0b 0,transparent 32%),var(--bg);color:#f4f4f5;font:15px Inter,system-ui,sans-serif;min-height:100vh}
-.wrap{width:min(960px,92%);margin:38px auto}.brand{font-weight:900;letter-spacing:.12em;color:#f3d37a;font-size:clamp(20px,4vw,30px)}.sub{color:var(--muted);margin:7px 0 25px}
-.panel,.player{background:rgba(18,19,26,.94);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 12px 35px #0007}
-h2{font-size:17px;margin:0 0 16px;color:#f3d37a}.field{display:block;margin:12px 0 5px;color:#d4d4d8;font-size:13px}input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #41414a;background:#090a0e;color:white;font:inherit}
-button{border:0;border-radius:9px;padding:12px 16px;background:linear-gradient(135deg,#f3d37a,#b88e24);color:#090909;font-weight:800;cursor:pointer;margin-top:14px}
-button.secondary{background:#272832;color:#eee;border:1px solid #484854}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row button{margin-top:0}.hidden{display:none!important}.msg{margin-top:12px;color:#f3d37a;overflow-wrap:anywhere}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.list{display:grid;gap:12px;margin-top:16px}.player h3{margin:0 0 8px;color:#f3d37a}.meta{color:#c4c4cc;font-size:13px;line-height:1.7}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.note{font-size:12px;color:#a1a1aa;line-height:1.6;margin-top:18px}@media(max-width:560px){.controls{grid-template-columns:1fr}.wrap{margin:24px auto}}
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
+header{padding:24px 16px;text-align:center;background:linear-gradient(120deg,#101d36,#182d50)}
+h1{margin:0;color:#ffb52e;letter-spacing:2px}
+header p{color:#b8c5d9}
+main{max-width:1100px;margin:auto;padding:18px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stat{flex:1;min-width:100px;background:#121d30;padding:16px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#ffb52e}
+.stat span{font-size:12px;color:#b8c5d9}
+.section-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+button{background:#ffb52e;color:#111;border:0;padding:11px 18px;border-radius:8px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.slot{background:#121d30;border:1px solid #293a55;border-radius:12px;padding:16px;min-height:115px}
+.slot h3{margin:0 0 12px;color:#ffb52e}
+.empty{color:#8492a8;font-size:13px}
+.player{background:#1b2a42;border-radius:8px;padding:10px;margin-top:7px;font-size:13px}
+.player b{color:#fff}
+.uid{color:#9eabc0}
+footer{text-align:center;color:#78869b;padding:30px;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="brand">SUPERSTAR × TGL</div>
-  <div class="sub">TGL ESPORTS • SECURE ADMIN PANEL</div>
-  <section id="login" class="panel">
-    <h2>Admin Login</h2>
-    <label class="field" for="email">Admin Email</label>
-    <input id="email" type="email" value="tgl.esports.team@gmail.com" autocomplete="username">
-    <label class="field" for="password">Password</label>
-    <input id="password" type="password" placeholder="Enter your admin password" autocomplete="current-password">
-    <button id="loginBtn">LOGIN</button>
-    <div id="loginMsg" class="msg" role="status"></div>
-  </section>
-
-  <section id="dashboard" class="hidden">
-    <div class="panel">
-      <div class="top"><div><h2 style="margin-bottom:5px">Player Management</h2><div id="who" class="meta"></div></div>
-      <div class="row"><button id="refreshBtn" class="secondary">Refresh</button><button id="logoutBtn" class="secondary">Logout</button></div></div>
-      <div id="statusMsg" class="msg" role="status"></div>
-      <div id="players" class="list"></div>
-      <p class="note">Only the authorized admin account can read or update this Firestore collection. Player registrations submitted through the existing Google Form / Google Sheet are not automatically synced here yet; this panel currently manages documents stored in Firestore.</p>
-    </div>
-  </section>
+<header>
+<h1>TGL ESPORTS</h1>
+<p>OFFICIAL TEAM MANAGEMENT</p>
+</header>
+<main>
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><span>TOTAL SLOTS</span></div>
+<div class="stat"><strong id="filled">0</strong><span>FILLED SLOTS</span></div>
+<div class="stat"><strong id="players">0</strong><span>APPROVED PLAYERS</span></div>
+</div>
+<div class="section-title">
+<h2>TEAM SLOTS</h2>
+<button onclick="loadSlots()">↻ REFRESH</button>
+</div>
+<div class="grid" id="slotGrid"></div>
 </main>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCOoN5vFyVTUsWFfTfSxbNeyIo85lm--oU",
-  authDomain: "tgl-esports.firebaseapp.com",
-  projectId: "tgl-esports",
-  storageBucket: "tgl-esports.firebasestorage.app",
-  messagingSenderId: "510597981616",
-  appId: "1:510597981616:web:acba4f3556e3b17e076275",
-  measurementId: "G-YYSVMVRMCN"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const adminEmail = "tgl.esports.team@gmail.com";
-const $ = id => document.getElementById(id);
-const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-$("loginBtn").addEventListener("click", async () => {
-  $("loginMsg").textContent = "Signing in…";
-  try {
-    const email = $("email").value.trim();
-    if (email.toLowerCase() !== adminEmail) throw new Error("Use the authorized admin email.");
-    await signInWithEmailAndPassword(auth, email, $("password").value);
-    $("password").value = "";
-    $("loginMsg").textContent = "";
-  } catch (e) {
-    $("loginMsg").textContent = e.code === "auth/invalid-credential" ? "Email or password is incorrect." : (e.message || "Login failed.");
-  }
-});
-$("logoutBtn").addEventListener("click", () => signOut(auth));
-$("refreshBtn").addEventListener("click", loadPlayers);
-
-onAuthStateChanged(auth, user => {
-  const allowed = !!user && user.email === adminEmail;
-  $("login").classList.toggle("hidden", allowed);
-  $("dashboard").classList.toggle("hidden", !allowed);
-  if (allowed) { $("who").textContent = "Signed in as " + user.email; loadPlayers(); }
-  else if (user) signOut(auth);
-});
-
-async function loadPlayers() {
-  $("statusMsg").textContent = "Loading players…";
-  $("players").innerHTML = "";
-  try {
-    const snap = await getDocs(collection(db, "players"));
-    if (snap.empty) {
-      $("players").innerHTML = '<div class="player">No player documents found yet.</div>';
-    } else {
-      snap.forEach(item => {
-        const p = item.data();
-        const card = document.createElement("article");
-        card.className = "player";
-        card.innerHTML = `
-          <h3>${safe(p.name || p.ign || "Unnamed Player")}</h3>
-          <div class="meta">Document: ${safe(item.id)}<br>UID: ${safe(p.uid || "Not added")}<br>Mode: ${safe(p.mode || p.gameMode || "—")}<br>Role: ${safe(p.role || "—")}</div>
-          <div class="controls">
-            <label class="field">Status
-              <select class="player-status">
-                <option ${(p.status||"Pending")==="Pending"?"selected":""}>Pending</option>
-                <option ${p.status==="Approved"?"selected":""}>Approved</option>
-                <option ${p.status==="Rejected"?"selected":""}>Rejected</option>
-              </select>
-            </label>
-            <label class="field">Team Slot (optional)
-              <select class="player-slot">
-                <option value="">No slot</option>
-                ${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${String(p.teamSlot??"")===String(i+1)?"selected":""}>${i+1}</option>`).join("")}
-              </select>
-            </label>
-          </div>
-          <button class="save-btn">SAVE PLAYER</button>`;
-        card.querySelector(".save-btn").addEventListener("click", async () => {
-          const status = card.querySelector(".player-status").value;
-          const slotValue = card.querySelector(".player-slot").value;
-          const slot = slotValue ? Number(slotValue) : null;
-          const btn = card.querySelector(".save-btn");
-          btn.disabled = true; btn.textContent = "SAVING…";
-          try {
-            await updateDoc(doc(db, "players", item.id), {status, teamSlot: slot});
-            $("statusMsg").textContent = "Saved: " + (p.name || p.ign || item.id);
-            btn.textContent = "SAVED";
-          } catch (e) {
-            $("statusMsg").textContent = "Save failed: " + (e.message || e.code);
-            btn.disabled = false; btn.textContent = "SAVE PLAYER";
-          }
-        });
-        $("players").appendChild(card);
-      });
-    }
-    $("statusMsg").textContent = "Loaded " + snap.size + " player document(s).";
-  } catch (e) {
-    $("statusMsg").textContent = "Could not load players: " + (e.message || e.code) + ". Check Firestore Rules and admin login.";
-  }
+<footer>© TGL ESPORTS | OFFICIAL DASHBOARD</footer>
+<script>
+const slots=10;
+function loadSlots(){
+ const grid=document.getElementById('slotGrid');
+ grid.innerHTML='';
+ for(let i=1;i<=slots;i++){
+  grid.innerHTML+=`
+   <div class="slot">
+    <h3>TEAM SLOT ${i}</h3>
+    <div class="empty">EMPTY — Waiting for player</div>
+   </div>`;
+ }
+ document.getElementById('total').textContent=slots;
+ document.getElementById('filled').textContent=0;
+ document.getElementById('players').textContent=0;
 }
+loadSlots();
 </script>
 </body>
 </html>
