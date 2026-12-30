@@ -29,10 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Three.js & GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <!-- Three.js is loaded only on desktop when the 3D background is used. -->
 
   <style>
     /* ==================== DESIGN TOKENS ==================== */
@@ -636,7 +633,7 @@
             </div>
             <div class="portrait-box">
               <div class="portrait-rim"></div>
-              <img id="hero-portrait-img" src="10084.png" alt="SUPERSTAR - Surya Singh Maurya" />
+              <img id="hero-portrait-img" src="10084.png" alt="SUPERSTAR - Surya Singh Maurya" fetchpriority="high" decoding="async" />
               <div class="nameplate glass">
                 <div>
                   <div class="font-display text-gold" style="font-size:18px;font-weight:900;letter-spacing:0.12em;">SUPERSTAR</div>
@@ -1073,7 +1070,7 @@
         const yt = item.type === 'youtube' ? getYouTubeEmbed(item.src) : null;
         const mediaHTML = yt
           ? `<iframe src="${yt}" allowfullscreen></iframe>`
-          : `<img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.title)}" />`;
+          : `<img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.title)}" loading="lazy" decoding="async" />`;
         return `<div class="glass promo-card">
           <div class="promo-media">${mediaHTML}</div>
           <div style="padding:16px;">
@@ -1320,8 +1317,13 @@
     });
 
     window.addEventListener('load', () => {
-      if (!window.matchMedia('(max-width: 767px)').matches) initThreeArena();
-      try { if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger); } catch (e) {}
+      // Keep the mobile experience light: do not download Three.js on small screens.
+      if (window.matchMedia('(max-width: 767px)').matches) return;
+      const threeScript = document.createElement('script');
+      threeScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      threeScript.async = true;
+      threeScript.onload = initThreeArena;
+      document.head.appendChild(threeScript);
     });
   </script>
 
