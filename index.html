@@ -1164,7 +1164,7 @@
           document.getElementById('theater-title').textContent = item.title;
           const yt = item.type === 'youtube' ? getYouTubeEmbed(item.src) : null;
           document.getElementById('theater-media').innerHTML = yt
-            ? `<iframe src="${yt}" allowfullscreen></iframe>`
+            ? `<iframe src="${yt}" title="${escapeHTML(item.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
             : `<img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.title)}" />`;
           document.getElementById('theater-modal').classList.add('open');
         });
