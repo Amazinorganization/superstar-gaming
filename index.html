@@ -577,23 +577,7 @@
     .desi-live-actions { display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px; }
     @media(max-width:600px){.desi-live-section{padding:52px 0}.desi-live-card{border-radius:17px}.desi-live-heading{align-items:flex-start}.desi-live-actions .btn{width:100%}}
 
-    /* ==================== PLAYER REGISTRATION ==================== */
-    #registration .registration-wrap { max-width: 900px; margin: 0 auto; padding: clamp(18px,4vw,34px); }
-    #registration .registration-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-    #registration .registration-field { min-width:0; }
-    #registration .registration-field.full { grid-column:1/-1; }
-    #registration .registration-field label { display:block; color:#f3d37a; font:700 12px var(--font-ui); letter-spacing:.12em; text-transform:uppercase; margin-bottom:7px; }
-    #registration .registration-field input, #registration .registration-field select, #registration .registration-field textarea { width:100%; min-height:46px; padding:12px 13px; border:1px solid rgba(243,211,122,.22); border-radius:10px; background:rgba(4,7,12,.82); color:#fff; outline:none; }
-    #registration .registration-field input:focus, #registration .registration-field select:focus, #registration .registration-field textarea:focus { border-color:#d4af37; }
-    #registration .registration-choice { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 22px; }
-    #registration .registration-choice button { flex:1 1 180px; min-height:48px; border:1px solid rgba(243,211,122,.32); border-radius:10px; background:rgba(255,255,255,.045); color:#f3d37a; font:800 12px var(--font-display); letter-spacing:.08em; cursor:pointer; }
-    #registration .registration-choice button.active { background:linear-gradient(135deg,#f3d37a,#9b7b1f); color:#080808; }
-    #registration .registration-note { margin-top:14px; padding:13px 15px; border:1px solid rgba(56,189,248,.22); border-radius:11px; color:#cbd5e1; background:rgba(37,99,235,.08); font-size:12px; }
-    #registration .registration-status { display:none; margin-top:16px; padding:14px; border-radius:10px; border:1px solid rgba(243,211,122,.3); color:#f3d37a; background:rgba(212,175,55,.08); font-size:13px; }
-    #registration .registration-status.show { display:block; }
-    @media(max-width:600px) { #registration .registration-grid { grid-template-columns:1fr; } #registration .registration-field.full { grid-column:auto; } }
-
-  </style>
+</style>
 </head>
 <body class="intro-playing">
 
@@ -719,44 +703,7 @@
 
     <!-- ==================== SUPERSTAR PASS COLLECTION ==================== -->
     
-    <section id="registration" class="section-alt">
-      <div class="container">
-        <div class="section-header">
-          <div><div class="section-kicker">PLAYER ACCESS</div><h2 class="section-title">REGISTRATION</h2></div>
-          <p class="section-desc">Tournament ya Custom Room ke liye apni game details bharen.</p>
-        </div>
-        <div class="glass registration-wrap">
-          <div class="font-display" style="font-size:13px;color:#f3d37a;letter-spacing:.12em;">SELECT REGISTRATION TYPE</div>
-          <div class="registration-choice" role="group" aria-label="Registration type">
-            <button type="button" class="active" data-reg-type="Tournament" aria-pressed="true">TOURNAMENT</button>
-            <button type="button" data-reg-type="Custom Room" aria-pressed="false">CUSTOM ROOM</button>
-          </div>
-          <form id="player-registration-form" novalidate>
-            <div class="registration-grid">
-              <div class="registration-field"><label for="reg-game">Select Game</label>
-                <select id="reg-game" required>
-                  <option value="">Choose your game</option>
-                  <option>Free Fire India</option><option>Free Fire MAX</option><option>Scarfall 2.0</option>
-                  <option>BGMI</option><option>BGMI Air</option><option>Honor of Kings</option>
-                  <option>MOBA Legends 5v5</option><option>Call of Duty Mobile</option>
-                </select>
-              </div>
-<div class="registration-field"><label for="reg-name">Player Name</label><input id="reg-name" maxlength="40" autocomplete="name" required placeholder="Enter player name"></div>
-              <div class="registration-field"><label for="reg-ign">In-Game Name (IGN)</label><input id="reg-ign" maxlength="30" required placeholder="Enter your game name"></div>
-              <div class="registration-field"><label id="reg-uid-label" for="reg-uid">Game UID / Player ID</label><input id="reg-uid" maxlength="40" required placeholder="Enter your game UID"></div>
-              <div class="registration-field" id="reg-extra-field"><label for="reg-extra">Region / Server (if applicable)</label><input id="reg-extra" maxlength="40" placeholder="Optional"></div>
-              <div class="registration-field full"><label for="reg-note">Team / Extra Details (optional)</label><textarea id="reg-note" rows="3" maxlength="240" placeholder="Team name or relevant details"></textarea></div>
-            </div>
-            <div class="registration-note">Abhi yeh registration form ka preview hai. Backend verification connect hone tak details submit/save nahi hongi aur player card issue nahi hoga. Password, OTP ya account login details kabhi na likhen.</div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
-              <button class="btn btn-gold" type="submit">REVIEW REGISTRATION</button>
-              <button class="btn btn-outline" type="reset">CLEAR FORM</button>
-            </div>
-            <div id="registration-status" class="registration-status" role="status" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </section>
+    
 
 <section id="superstar">
       <div class="container">
@@ -1489,27 +1436,7 @@
     }
 
 
-      // Registration preview: validate locally, but never pretend that data was saved.
-      const regForm = document.getElementById('player-registration-form');
-      const regGame = document.getElementById('reg-game');
-      if (regForm) {
-        regForm.addEventListener('submit', event => {
-          event.preventDefault();
-          if (!regForm.reportValidity()) return;
-          regStatus.textContent = 'Preview ready for ' + regType + ' • ' + regGame.value + '. Backend abhi connect nahi hai, isliye registration submit ya save nahi hua. Yeh sirf registration form ka preview hai; data save nahi hua.';
-          regStatus.classList.add('show');
-        });
-        regForm.addEventListener('reset', () => {
-          window.setTimeout(() => regStatus.classList.remove('show'), 0);
-          regType = 'Tournament';
-          document.querySelectorAll('[data-reg-type]').forEach((item,index) => {
-            item.classList.toggle('active', index === 0);
-            item.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
-          });
-        });
-      }
-
-    document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('footer-year').textContent = new Date().getFullYear();
       const heroImg = document.getElementById('hero-portrait-img');
       if (heroImg && SITE_CONFIG.heroPortrait) heroImg.src = SITE_CONFIG.heroPortrait;
