@@ -1,69 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TGL ESPORTS | Team Dashboard</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>TGL ESPORTS | Admin Workspace</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
-header{padding:24px 16px;text-align:center;background:linear-gradient(120deg,#101d36,#182d50)}
-h1{margin:0;color:#ffb52e;letter-spacing:2px}
-header p{color:#b8c5d9}
-main{max-width:1100px;margin:auto;padding:18px}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.stat{flex:1;min-width:100px;background:#121d30;padding:16px;border-radius:12px;text-align:center}
-.stat strong{display:block;font-size:25px;color:#ffb52e}
-.stat span{font-size:12px;color:#b8c5d9}
-.section-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-button{background:#ffb52e;color:#111;border:0;padding:11px 18px;border-radius:8px;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
-.slot{background:#121d30;border:1px solid #293a55;border-radius:12px;padding:16px;min-height:115px}
-.slot h3{margin:0 0 12px;color:#ffb52e}
-.empty{color:#8492a8;font-size:13px}
-.player{background:#1b2a42;border-radius:8px;padding:10px;margin-top:7px;font-size:13px}
-.player b{color:#fff}
-.uid{color:#9eabc0}
-footer{text-align:center;color:#78869b;padding:30px;font-size:12px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(5,1fr)}}
+:root{--bg:#080b12;--panel:#111722;--panel2:#151e2c;--line:#263244;--gold:#e8b84b;--muted:#91a0b5;--white:#f4f6fa;--green:#62d6a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1c2432 0,transparent 34%),var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.side{background:#0c111a;border-right:1px solid var(--line);padding:24px 16px}.brand{display:flex;gap:11px;align-items:center;padding:4px 8px 28px}.mark{width:40px;height:40px;border:1px solid #8c6b2e;border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900}.brand b{display:block;letter-spacing:1.5px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.5px}.navlabel{color:#64748b;font-size:10px;letter-spacing:1.8px;padding:12px 10px}.nav button{width:100%;border:0;background:transparent;color:#aab6c7;text-align:left;padding:12px;border-radius:9px;margin:2px 0}.nav button.active,.nav button:hover{background:#1b2534;color:var(--gold)}.side-note{margin:28px 5px 0;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:11px}.main{padding:28px clamp(16px,4vw,48px);max-width:1450px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:700}.top h1{font-size:clamp(24px,4vw,34px);margin:5px 0}.status{border:1px solid #6a5127;background:#201b11;color:#f3cf7a;border-radius:30px;padding:8px 12px;font-size:11px}.notice{margin:22px 0;background:#191b20;border:1px solid #67512b;border-radius:12px;padding:14px 16px;color:#d5c49e}.notice b{color:#f3cf7a}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:22px 0}.card,.panel{background:linear-gradient(145deg,#141d2a,#101620);border:1px solid var(--line);border-radius:14px}.stat{padding:17px}.stat span{display:block;color:var(--muted);font-size:11px;letter-spacing:1px}.stat strong{display:block;font-size:28px;margin-top:8px;color:var(--gold)}.panel{padding:20px;margin-top:18px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel h2{font-size:17px;margin:0}.muted{color:var(--muted)}.btn{border:1px solid #8a682b;background:var(--gold);color:#17130a;font-weight:800;padding:10px 14px;border-radius:8px}.btn.secondary{background:#192333;color:#dbe4f0;border-color:#344258}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.tablewrap{overflow:auto;margin-top:16px}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #263244}th{font-size:10px;letter-spacing:1.2px;color:#8291a6}td{font-size:13px}.pill{font-size:10px;border-radius:30px;padding:5px 8px;background:#1b302a;color:#8ce1bb}.empty{padding:30px;text-align:center;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.field label{display:block;color:#aab6c7;font-size:11px;margin-bottom:6px}.field input,.field select{width:100%;background:#0c121c;border:1px solid #344258;border-radius:8px;color:white;padding:11px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.hidden{display:none}.toast{margin-top:12px;color:var(--green);font-size:12px}.foot{color:#68778b;text-align:center;font-size:11px;padding:26px 0 8px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 5px 10px}.nav{display:flex;overflow:auto;gap:5px}.navlabel,.side-note{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 12px}.main{padding-top:20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.formgrid{grid-template-columns:1fr}.stat{padding:13px}.stat strong{font-size:23px}}
 </style>
 </head>
 <body>
-<header>
-<h1>TGL ESPORTS</h1>
-<p>OFFICIAL TEAM MANAGEMENT</p>
-</header>
-<main>
-<div class="stats">
-<div class="stat"><strong id="total">0</strong><span>TOTAL SLOTS</span></div>
-<div class="stat"><strong id="filled">0</strong><span>FILLED SLOTS</span></div>
-<div class="stat"><strong id="players">0</strong><span>APPROVED PLAYERS</span></div>
-</div>
-<div class="section-title">
-<h2>TEAM SLOTS</h2>
-<button onclick="loadSlots()">↻ REFRESH</button>
-</div>
-<div class="grid" id="slotGrid"></div>
-</main>
-<footer>© TGL ESPORTS | OFFICIAL DASHBOARD</footer>
+<div class="layout">
+<aside class="side">
+ <div class="brand"><div class="mark">TGL</div><div><b>TGL ESPORTS</b><small>ADMIN WORKSPACE</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav" aria-label="Dashboard navigation">
+  <button class="active" data-view="overview">◈ Overview</button>
+  <button data-view="team">♙ Team roster</button>
+  <button data-view="match">◎ Match desk</button>
+ </nav>
+ <div class="side-note">Workspace preview<br>Changes are stored only in this browser.</div>
+</aside>
+<main class="main">
+ <div class="top"><div><div class="eyebrow">TGL CONTROL ROOM</div><h1 id="pageTitle">Dashboard overview</h1><div class="muted">Manage your esports workspace</div></div><span class="status">● LOCAL PREVIEW</span></div>
+ <div class="notice"><b>Setup required:</b> This GitHub Pages dashboard has no secure admin authentication or shared database yet. Data entered here stays in this browser only; it is not published to the public website.</div>
+ <section id="overviewView">
+  <div class="stats">
+   <div class="card stat"><span>ROSTER PLAYERS</span><strong id="playerCount">0</strong></div>
+   <div class="card stat"><span>TEAM CAPACITY</span><strong>10</strong></div>
+   <div class="card stat"><span>MATCH STATUS</span><strong style="font-size:17px">Not set</strong></div>
+   <div class="card stat"><span>WORKSPACE</span><strong style="font-size:17px">Preview</strong></div>
+  </div>
+  <div class="panel"><div class="panelhead"><h2>Quick actions</h2></div><div class="actions"><button class="btn" data-go="team">Manage roster</button><button class="btn secondary" data-go="match">Match desk</button></div></div>
+  <div class="panel"><h2>Before going live</h2><p class="muted">Connect a protected backend, add administrator sign-in, and define role permissions before using real player information or publishing changes.</p></div>
+ </section>
+ <section id="teamView" class="hidden">
+  <div class="panel"><div class="panelhead"><h2>Team roster</h2><span class="muted" id="rosterCount">0 / 10 players</span></div>
+   <form id="playerForm"><div class="formgrid">
+    <div class="field"><label for="playerName">Player name</label><input id="playerName" maxlength="50" required placeholder="Player name"></div>
+    <div class="field"><label for="playerRole">Role</label><select id="playerRole"><option>IGL</option><option>Rusher</option><option>Support</option><option>Sniper</option><option>Substitute</option></select></div>
+    <div class="field"><label for="playerGame">Game</label><select id="playerGame"><option>Free Fire</option><option>BGMI</option><option>Call of Duty Mobile</option><option>Honor of Kings</option><option>MOBA Legends</option><option>Scarfall 2.0</option></select></div>
+    <div class="field"><label for="playerUid">Game UID (optional)</label><input id="playerUid" maxlength="30" placeholder="Game UID"></div>
+   </div><div class="actions"><button class="btn" type="submit">Add player locally</button><button class="btn secondary" type="button" id="exportBtn">Export roster JSON</button></div><div id="formMessage" class="toast" aria-live="polite"></div></form>
+   <div class="tablewrap"><table><thead><tr><th>PLAYER</th><th>ROLE</th><th>GAME</th><th>UID</th><th>ACTION</th></tr></thead><tbody id="rosterBody"><tr><td colspan="5" class="empty">No local demo players added.</td></tr></tbody></table></div>
+  </div>
+ </section>
+ <section id="matchView" class="hidden">
+  <div class="panel"><h2>Match desk preview</h2><p class="muted">These values are local preview settings only. They do not update the public Live Match Centre.</p>
+   <form id="matchForm"><div class="formgrid">
+    <div class="field"><label for="matchGame">Game</label><select id="matchGame"><option>Free Fire MAX</option><option>BGMI</option><option>Call of Duty Mobile</option><option>Honor of Kings</option></select></div>
+    <div class="field"><label for="matchState">Status</label><select id="matchState"><option>NO LIVE MATCH</option><option>UPCOMING</option><option>LIVE</option><option>COMPLETED</option></select></div>
+    <div class="field"><label for="opponent">Opponent</label><input id="opponent" maxlength="50" placeholder="Opponent name"></div>
+    <div class="field"><label for="score">Score</label><input id="score" maxlength="15" placeholder="— : —"></div>
+   </div><div class="actions"><button class="btn" type="submit">Save local preview</button></div><div id="matchMessage" class="toast" aria-live="polite"></div></form>
+  </div>
+ </section>
+ <div class="foot">© TGL ESPORTS · Admin workspace preview</div>
+</main></div>
 <script>
-const slots=10;
-function loadSlots(){
- const grid=document.getElementById('slotGrid');
- grid.innerHTML='';
- for(let i=1;i<=slots;i++){
-  grid.innerHTML+=`
-   <div class="slot">
-    <h3>TEAM SLOT ${i}</h3>
-    <div class="empty">EMPTY — Waiting for player</div>
-   </div>`;
- }
- document.getElementById('total').textContent=slots;
- document.getElementById('filled').textContent=0;
- document.getElementById('players').textContent=0;
-}
-loadSlots();
+const roster=[];
+const views={overview:document.getElementById('overviewView'),team:document.getElementById('teamView'),match:document.getElementById('matchView')};
+function showView(name){Object.keys(views).forEach(k=>views[k].classList.toggle('hidden',k!==name));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));document.getElementById('pageTitle').textContent=({overview:'Dashboard overview',team:'Team roster',match:'Match desk'})[name];}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+function renderRoster(){document.getElementById('playerCount').textContent=roster.length;document.getElementById('rosterCount').textContent=roster.length+' / 10 players';document.getElementById('rosterBody').innerHTML=roster.length?roster.map((p,i)=>'<tr><td>'+escapeHtml(p.name)+'</td><td>'+escapeHtml(p.role)+'</td><td>'+escapeHtml(p.game)+'</td><td>'+escapeHtml(p.uid||'—')+'</td><td><button class="btn secondary" data-remove="'+i+'" type="button">Remove</button></td></tr>').join(''):'<tr><td colspan="5" class="empty">No local demo players added.</td></tr>';document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{roster.splice(Number(b.dataset.remove),1);renderRoster();}));}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('playerForm').addEventListener('submit',e=>{e.preventDefault();if(roster.length>=10){document.getElementById('formMessage').textContent='Demo capacity reached (10).';return;}roster.push({name:document.getElementById('playerName').value.trim(),role:document.getElementById('playerRole').value,game:document.getElementById('playerGame').value,uid:document.getElementById('playerUid').value.trim()});e.target.reset();renderRoster();document.getElementById('formMessage').textContent='Added to this page preview only.';});
+document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(roster,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='tgl-demo-roster.json';a.click();URL.revokeObjectURL(url);});
+document.getElementById('matchForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('matchMessage').textContent='Match preview values entered. They have not been sent to the public website.';});
+renderRoster();
 </script>
-</body>
-</html>
+</body></html>
